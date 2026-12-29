@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   title: "Koncept Infratech | Homes & Commercial Construction",
   description:
     "Koncept Infratech — Tech-enabled construction company for residential homes and commercial spaces with transparent pricing and on-time delivery.",
+  icons: {
+    icon: "/logo-mark.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -24,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plusJakartaSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#152849] font-sans">
+      <body className="min-h-full flex flex-col overflow-x-hidden bg-white text-[#152849] font-sans">
         <SmoothScroll />
         <RevealOnScroll />
         {children}

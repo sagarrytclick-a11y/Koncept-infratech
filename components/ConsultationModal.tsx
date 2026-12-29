@@ -91,7 +91,7 @@ export function ConsultationModal({
       onClick={handleResetAndClose}
     >
       <div
-        className="animate-fade-in relative grid w-full max-w-[820px] grid-cols-1 md:grid-cols-12 overflow-hidden rounded-[24px] bg-white shadow-[0_28px_80px_rgba(0,0,0,0.35)]"
+        className="animate-fade-in relative grid w-full max-w-[820px] grid-cols-1 md:grid-cols-12 overflow-hidden overflow-y-auto max-h-[calc(100svh-2rem)] rounded-[24px] bg-white shadow-[0_28px_80px_rgba(0,0,0,0.35)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Left: Full-Bleed Architectural Photo With Curved Top-Right Corner */}

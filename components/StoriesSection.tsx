@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 
 interface StoriesSectionProps {
   onOpenInquiry: (projectType?: string) => void;
@@ -12,14 +11,14 @@ const VIDEO_STORIES = [
     id: "story-suresh",
     quote: "“Stepping into our new home felt surreal”",
     author: "Suresh Kumar | 3 BHK | G+2",
-    imageSrc: "/story-suresh.jpg",
+    imageSrc: "https://i.pinimg.com/736x/fb/19/be/fb19be368ed85cec36590c994398901b.jpg",
     imageAlt: "Sunlit interior window view of a newly constructed home",
   },
   {
     id: "story-kiran",
     quote: "“They were upfront about every cost”",
     author: "Kiran Choudhary | 4 BHK | G+2",
-    imageSrc: "/story-kiran.jpg",
+    imageSrc: "https://i.pinimg.com/736x/02/e9/11/02e911cf2e52264520c7238cf74e9491.jpg",
     imageAlt: "Modern newly constructed residence surrounded by courtyard greenery",
   },
 ] as const;
@@ -44,17 +43,6 @@ const TEXT_STORIES = [
 ] as const;
 
 export function StoriesSection({ onOpenInquiry }: StoriesSectionProps) {
-  const [playingId, setPlayingId] = useState<string | null>(null);
-  const [mutedMap, setMutedMap] = useState<Record<string, boolean>>({});
-
-  const togglePlay = (id: string) => {
-    setPlayingId((prev) => (prev === id ? null : id));
-  };
-
-  const toggleMute = (id: string) => {
-    setMutedMap((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
   return (
     <section
       id="stories"
@@ -76,104 +64,39 @@ export function StoriesSection({ onOpenInquiry }: StoriesSectionProps) {
           </p>
         </div>
 
-        {/* Top Row: 2 Wide Video-Style Testimonial Cards */}
+        {/* Top Row: 2 Wide Story Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {VIDEO_STORIES.map((story) => {
-            const isPlaying = playingId === story.id;
-            const isMuted = mutedMap[story.id] ?? true;
+          {VIDEO_STORIES.map((story) => (
+            <article
+              key={story.id}
+              data-reveal
+              className="group relative aspect-[16/9.5] min-h-[260px] w-full overflow-hidden rounded-[20px] bg-neutral-900"
+            >
+              <Image
+                src={story.imageSrc}
+                alt={story.imageAlt}
+                fill
+                sizes="(max-width: 768px) 100vw, 570px"
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+              />
 
-            return (
-              <article
-                key={story.id}
-                data-reveal
-                className="group relative aspect-[16/9.5] min-h-[260px] w-full overflow-hidden rounded-[20px] bg-neutral-900"
-              >
-                <Image
-                  src={story.imageSrc}
-                  alt={story.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 570px"
-                  className={`object-cover object-center transition-transform duration-700 ${
-                    isPlaying
-                      ? "scale-[1.06]"
-                      : "group-hover:scale-[1.03]"
-                  }`}
-                />
+              {/* Bottom Dark Overlay */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/82 via-black/22 to-black/15"
+              />
 
-                {/* Bottom Dark Overlay */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/82 via-black/22 to-black/15"
-                />
-
-                {/* Top Controls: Play/Pause + Mute */}
-                <button
-                  type="button"
-                  onClick={() => togglePlay(story.id)}
-                  aria-label={isPlaying ? "Pause story preview" : "Play story preview"}
-                  className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-orange shadow-md transition-transform hover:scale-105 cursor-pointer"
-                >
-                  {isPlaying ? (
-                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                      <rect x="6" y="4" width="4" height="16" rx="1" />
-                      <rect x="14" y="4" width="4" height="16" rx="1" />
-                    </svg>
-                  ) : (
-                    <svg className="h-4 w-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
-                      <polygon points="6 4 20 12 6 20 6 4" />
-                    </svg>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => toggleMute(story.id)}
-                  aria-label={isMuted ? "Unmute story" : "Mute story"}
-                  className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand-orange shadow-md transition-transform hover:scale-105 cursor-pointer"
-                >
-                  {isMuted ? (
-                    <svg
-                      className="h-4 w-4"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                      <line x1="22" y1="9" x2="16" y2="15" />
-                      <line x1="16" y1="9" x2="22" y2="15" />
-                    </svg>
-                  ) : (
-                    <svg
-                      className="h-4 w-4"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                    </svg>
-                  )}
-                </button>
-
-                {/* Quote Overlay */}
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white">
-                  <p className="text-[18px] sm:text-[21px] font-semibold leading-[1.3] drop-shadow-sm">
-                    {story.quote}
-                  </p>
-                  <p className="mt-2 text-[13px] sm:text-[13.5px] text-white/85">
-                    {story.author}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
+              {/* Quote Overlay */}
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white">
+                <p className="text-[18px] sm:text-[21px] font-semibold leading-[1.3] drop-shadow-sm">
+                  {story.quote}
+                </p>
+                <p className="mt-2 text-[13px] sm:text-[13.5px] text-white/85">
+                  {story.author}
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
 
         {/* Bottom Row: 3 Cream Quote Bento Cards */}

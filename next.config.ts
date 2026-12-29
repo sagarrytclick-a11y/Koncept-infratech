@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    domains: ["i.pinimg.com"],
+  },
 };
 
 export default nextConfig;

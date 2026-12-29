@@ -13,6 +13,7 @@ import { TrustedSection } from "@/components/TrustedSection";
 import { LeadCtaSection } from "@/components/LeadCtaSection";
 import { BlogSection } from "@/components/BlogSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { TestimonialImagesSlider } from "@/components/TestimonialImagesSlider";
 import { FaqSection } from "@/components/FaqSection";
 
 export function HomeClient() {

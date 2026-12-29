@@ -1,3 +1,6 @@
+import Image from "next/image";
+import Marquee from "react-fast-marquee";
+
 const TESTIMONIALS = [
   {
     name: "Vikram Mehta",
@@ -5,6 +8,7 @@ const TESTIMONIALS = [
     city: "Bengaluru",
     quote:
       "Every stage from soil testing to final painting stayed on schedule. Clear weekly progress updates meant we never had to worry about site surprises.",
+    imageSrc: "https://i.pinimg.com/736x/64/e2/16/64e216a52611521373d5a3ca713c2896.jpg",
   },
   {
     name: "Priya Nair",
@@ -12,6 +16,7 @@ const TESTIMONIALS = [
     city: "Hyderabad",
     quote:
       "Their engineers caught small alignment issues before casting and explained every material brand in our BOQ transparently.",
+    imageSrc: "https://i.pinimg.com/736x/73/36/bd/7336bdb26969eaa58a9d5832643066cb.jpg",
   },
   {
     name: "Rohan Sharma",
@@ -19,6 +24,31 @@ const TESTIMONIALS = [
     city: "Delhi NCR",
     quote:
       "Single-point accountability saved us months of vendor coordination. Our workspace was handed over clean, compliant, and ready to occupy.",
+    imageSrc: "https://i.pinimg.com/1200x/fe/92/21/fe9221e2792c6cb281bb5fdbcd1e0315.jpg",
+  },
+  {
+    name: "Anita Desai",
+    project: "Bungalow · 4,500 Sqft",
+    city: "Mumbai",
+    quote:
+      "The precision in execution and the quality of materials used exceeded our expectations. Highly recommended.",
+    imageSrc: "https://i.pinimg.com/736x/9d/77/e0/9d77e07c0a5325b47480250e7a9b5c3d.jpg",
+  },
+  {
+    name: "Amit Patel",
+    project: "Corporate Hub · 20,000 Sqft",
+    city: "Ahmedabad",
+    quote:
+      "Professionalism at its best. They delivered the project on time despite the complex design requirements.",
+    imageSrc: "https://i.pinimg.com/736x/a7/70/7f/a7707fbf2edc4f243266eb19e588afb6.jpg",
+  },
+  {
+    name: "Dr. Ananya Reddy",
+    project: "Commercial Clinic · 3,500 Sqft",
+    city: "Hyderabad",
+    quote:
+      "A stress-free experience from planning to handover. The attention to detail in the interior finishing was remarkable.",
+    imageSrc: "https://i.pinimg.com/736x/3b/c0/e7/3bc0e7540de5f4d9d37196331282dc99.jpg",
   },
 ] as const;
 
@@ -27,10 +57,10 @@ export function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="w-full bg-white py-4 sm:py-5"
+      className="w-full bg-white py-12"
     >
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <div className="mb-5 sm:mb-6">
+        <div className="mb-8">
           <h2
             id="testimonials-heading"
             data-reveal
@@ -44,15 +74,14 @@ export function TestimonialsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          {TESTIMONIALS.map((item) => (
+        <Marquee gradient={false} speed={30} pauseOnHover className="py-4">
+          {TESTIMONIALS.map((item, index) => (
             <article
-              key={item.name}
+              key={index}
               data-reveal
-              className="flex flex-col justify-between rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 sm:p-7 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_12px_30px_rgba(21,40,73,0.06)]"
+              className="mx-3 flex w-[280px] min-[420px]:w-[350px] sm:w-[400px] flex-col justify-between rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 sm:p-7 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_12px_30px_rgba(21,40,73,0.06)]"
             >
               <div>
-                {/* 5-Star Rating */}
                 <div
                   className="flex items-center gap-1 text-[#F5B700] mb-4"
                   aria-label="5 out of 5 stars"
@@ -75,11 +104,14 @@ export function TestimonialsSection() {
               </div>
 
               <div className="mt-6 flex items-center gap-3 border-t border-[#EAE0D6] pt-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#152849] text-sm font-bold text-white">
-                  {item.name
-                    .split(" ")
-                    .map((n) => n[0])
-                    .join("")}
+                <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-md">
+                  <Image
+                    src={item.imageSrc}
+                    alt={item.name}
+                    fill
+                    className="object-cover"
+                    sizes="40px"
+                  />
                 </div>
                 <div>
                   <p className="text-[14px] font-semibold text-[#152849]">
@@ -92,7 +124,7 @@ export function TestimonialsSection() {
               </div>
             </article>
           ))}
-        </div>
+        </Marquee>
       </div>
     </section>
   );

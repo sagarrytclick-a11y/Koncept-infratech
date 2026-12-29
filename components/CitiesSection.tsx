@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { CITIES, type City } from "./Header";
 
@@ -9,12 +10,42 @@ interface CitiesSectionProps {
 }
 
 const CITY_CARDS = [
-  { name: "Bengaluru", mappedCity: "Bengaluru" as City, key: "bengaluru" },
-  { name: "Hyderabad", mappedCity: "Hyderabad" as City, key: "hyderabad" },
-  { name: "Mysuru", mappedCity: "Bengaluru" as City, key: "mysuru" },
-  { name: "Chennai", mappedCity: "Chennai" as City, key: "chennai" },
-  { name: "Delhi", mappedCity: "Delhi NCR" as City, key: "delhi" },
-  { name: "Faridabad", mappedCity: "Delhi NCR" as City, key: "faridabad" },
+  {
+    name: "Bengaluru",
+    mappedCity: "Bengaluru" as City,
+    key: "bengaluru",
+    imageSrc: "https://i.pinimg.com/736x/fd/26/bf/fd26bfe88e1a7fcb13f45d42c9d4585c.jpg",
+  },
+  {
+    name: "Hyderabad",
+    mappedCity: "Hyderabad" as City,
+    key: "hyderabad",
+    imageSrc: "https://i.pinimg.com/236x/0c/df/6e/0cdf6e0aca6e533c4bd420ce456c0b24.jpg",
+  },
+  {
+    name: "Mysuru",
+    mappedCity: "Bengaluru" as City,
+    key: "mysuru",
+    imageSrc: "https://i.pinimg.com/736x/b6/aa/ef/b6aaef62403b701eba1968ae1c941b13.jpg",
+  },
+  {
+    name: "Chennai",
+    mappedCity: "Chennai" as City,
+    key: "chennai",
+    imageSrc: "https://i.pinimg.com/736x/8c/f9/82/8cf982607e17a5598a6bd465946e3710.jpg",
+  },
+  {
+    name: "Delhi",
+    mappedCity: "Delhi NCR" as City,
+    key: "delhi",
+    imageSrc: "https://i.pinimg.com/736x/4b/34/04/4b3404261f479e2e547f84c01cd32038.jpg",
+  },
+  {
+    name: "Faridabad",
+    mappedCity: "Delhi NCR" as City,
+    key: "faridabad",
+    imageSrc: "https://i.pinimg.com/1200x/b9/af/75/b9af7560e2480ae1f214f6f4d166fee7.jpg",
+  },
 ] as const;
 
 export function CitiesSection({
@@ -108,11 +139,23 @@ export function CitiesSection({
               onClick={() => handleCityClick(city.mappedCity)}
               className="group flex flex-col items-center focus:outline-none cursor-pointer"
             >
-              <div className="relative flex aspect-square w-full items-end justify-center overflow-hidden rounded-[18px] border border-[#E5D7C9] bg-gradient-to-b from-[#FFFFFF] via-[#FDF9F5] to-[#F3E4D5] pt-4 px-2 pb-0 transition-all duration-300 group-hover:border-[#DFA882] group-hover:shadow-[0_10px_24px_rgba(21,40,73,0.07)]">
-                <CityLandmark
-                  cityKey={city.key}
-                  className="h-[88%] w-full transition-transform duration-500 ease-out group-hover:scale-105 origin-bottom"
-                />
+              <div className="relative flex aspect-square w-full items-end justify-center overflow-hidden rounded-[18px] border border-[#E5D7C9] bg-gradient-to-b from-[#FFFFFF] via-[#FDF9F5] to-[#F3E4D5] transition-all duration-300 group-hover:border-[#DFA882] group-hover:shadow-[0_10px_24px_rgba(21,40,73,0.07)]">
+                {city.imageSrc ? (
+                  <Image
+                    src={city.imageSrc}
+                    alt={`${city.name} landmark`}
+                    fill
+                    sizes="(max-width: 640px) 45vw, (max-width: 1024px) 25vw, 180px"
+                    className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-end justify-center pt-4 px-2 pb-0">
+                    <CityLandmark
+                      cityKey={city.key}
+                      className="h-[88%] w-full transition-transform duration-500 ease-out group-hover:scale-105 origin-bottom"
+                    />
+                  </div>
+                )}
               </div>
               <span className="mt-3.5 inline-flex items-center gap-1 text-[14.5px] font-semibold text-brand-orange link-underline">
                 <span>{city.name}</span>

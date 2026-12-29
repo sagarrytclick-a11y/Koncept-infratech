@@ -53,15 +53,6 @@ const FOOTER_COLUMNS = [
   },
 ] as const;
 
-const EXPERIENCE_CENTRES = [
-  "Bengaluru",
-  "Hyderabad",
-  "Noida",
-  "Gurugram",
-  "Pune",
-  "Chennai",
-] as const;
-
 export function Footer({ onOpenInquiry }: FooterProps) {
   const [summaryOpen, setSummaryOpen] = useState(false);
 
@@ -185,23 +176,6 @@ export function Footer({ onOpenInquiry }: FooterProps) {
               </ul>
             </div>
           ))}
-        </div>
-
-        {/* Experience Centres Row */}
-        <div className="relative mt-16 border-t border-white/10 pt-9">
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-white/90 mb-5">
-            Visit Our Experience Centres
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
-            {EXPERIENCE_CENTRES.map((city) => (
-              <div key={city}>
-                <p className="text-[13.5px] font-semibold text-white">{city}</p>
-                <p className="mt-1 text-[12px] leading-relaxed text-white/55">
-                  Contact our {city} team to book a site visit
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/10 pt-6 text-[12px] text-white/50">

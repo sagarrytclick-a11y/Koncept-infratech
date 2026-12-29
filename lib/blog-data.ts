@@ -79,6 +79,36 @@ export const BLOG_POSTS: readonly BlogPost[] = [
       "If you value predictable timelines, documented quality checks, and single-point accountability without spending months chasing vendors, turnkey construction is usually the stronger choice.",
     ],
   },
+  {
+    slug: "modern-interior-design-trends-2027",
+    title: "Modern Interior Design Trends for 2027",
+    excerpt:
+      "Discover the latest color palettes, materials, and layout innovations reshaping home interiors this year.",
+    category: "Planning",
+    date: "January 15, 2027",
+    readTime: "5 min read",
+    imageSrc: "https://i.pinimg.com/736x/49/53/81/495381d0a41226f6541977ccb6e97482.jpg",
+    imageAlt: "Sunlit living room with modern furniture",
+    content: [
+      "Stepping into our new home felt surreal",
+      "The fresh spaces combine functionality with aesthetic appeal, creating environments that inspire daily life.",
+    ],
+  },
+  {
+    slug: "cost-savings-transparent-procurement",
+    title: "Cost Savings Through Transparent Procurement",
+    excerpt:
+      "How detailed BOQs and vendor comparisons reduce unexpected expenses during construction.",
+    category: "Cost Guide",
+    date: "January 8, 2027",
+    readTime: "4 min read",
+    imageSrc: "https://i.pinimg.com/736x/0c/03/9c/0c039cbac7cd317d64ebc5caf5af8496.jpg",
+    imageAlt: "Spreadsheet with cost breakdowns and line items",
+    content: [
+      "They were upfront about every cost",
+      "Transparent pricing and milestone-based payments prevent budget surprises and build trust between clients and builders.",
+    ],
+  }
 ] as const;
 
 export function getBlogPost(slug: string): BlogPost | undefined {

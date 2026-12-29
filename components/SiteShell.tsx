@@ -34,7 +34,7 @@ export function SiteShell({ children }: SiteShellProps) {
         onOpenInquiry={handleOpenInquiry}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-hidden">
         {typeof children === "function"
           ? children({
               selectedCity,

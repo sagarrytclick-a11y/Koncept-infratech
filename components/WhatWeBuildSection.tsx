@@ -17,7 +17,7 @@ const SERVICE_CARDS = [
     imgWidth: 720,
     imgHeight: 393,
     imageClass:
-      "right-0 sm:right-3 bottom-0 w-[230px] sm:w-[300px] lg:w-[290px] xl:w-[310px] h-auto object-contain object-bottom",
+      "right-0 sm:right-3 bottom-0 w-[170px] min-[420px]:w-[230px] sm:w-[300px] lg:w-[290px] xl:w-[310px] h-auto object-contain object-bottom",
   },
   {
     titleLines: ["Commercial", "Construction"],
@@ -29,7 +29,7 @@ const SERVICE_CARDS = [
     imgWidth: 720,
     imgHeight: 738,
     imageClass:
-      "right-1 sm:right-3 bottom-0 w-[210px] sm:w-[255px] lg:w-[255px] xl:w-[270px] h-auto max-h-[296px] object-contain object-bottom",
+      "right-1 sm:right-3 bottom-0 w-[160px] min-[420px]:w-[210px] sm:w-[255px] lg:w-[255px] xl:w-[270px] h-auto max-h-[296px] object-contain object-bottom",
   },
 ] as const;
 
@@ -57,7 +57,7 @@ export function WhatWeBuildSection({ onOpenInquiry }: WhatWeBuildSectionProps) {
               className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] min-h-[300px] sm:min-h-[324px] transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_14px_36px_rgba(21,40,73,0.07)]"
             >
               {/* Left Content Column */}
-              <div className="relative z-10 flex h-full max-w-[58%] sm:max-w-[52%] flex-col justify-between p-7 sm:p-9 lg:p-10">
+              <div className="relative z-10 flex h-full max-w-[62%] sm:max-w-[52%] flex-col justify-between p-5 sm:p-9 lg:p-10">
                 <div>
                   <h3 className="text-[22px] sm:text-[24px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#152849]">
                     {card.titleLines[0]}

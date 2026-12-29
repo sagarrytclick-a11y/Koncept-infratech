@@ -1,9 +1,19 @@
+import { CountUp } from "@/components/CountUp";
+
 const STATS = [
   { value: "3000+", label: "Projects Delivered" },
   { value: "470+", label: "Quality Checks" },
   { value: "15Mn+", label: "Sq.ft. Constructed" },
   { value: "10+", label: "Cities across India" },
 ] as const;
+
+// Splits a stat value like "3000+" into the numeric target (3000)
+// and the non-numeric suffix ("+").
+function StatNumber({ value }: { value: string }) {
+  const match = /^(\d+)(.*)$/.exec(value);
+  if (!match) return <>{value}</>;
+  return <CountUp target={parseInt(match[1], 10)} suffix={match[2]} />;
+}
 
 export function StatsBar() {
   return (
@@ -31,7 +41,7 @@ export function StatsBar() {
                 className={`flex flex-col items-center justify-center px-4 py-6 sm:py-7 lg:py-8 text-center transition-all duration-300 hover:-translate-y-1 ${borderClasses}`}
               >
                 <span className="text-[32px] sm:text-[40px] lg:text-[44px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#152849]">
-                  {stat.value}
+                  <StatNumber value={stat.value} />
                 </span>
                 <span className="mt-2.5 text-[14px] sm:text-[15px] font-normal text-[#5A534E]">
                   {stat.label}

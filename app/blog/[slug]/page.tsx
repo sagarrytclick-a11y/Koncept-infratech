@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,6 +32,14 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <BlogDetailContent slug={slug} />
+    </Suspense>
+  );
+}
+
+async function BlogDetailContent({ slug }: { slug: string }) {
   const post = getBlogPost(slug);
   if (!post) notFound();
 
@@ -42,67 +51,88 @@ export default async function BlogDetailPage({
   return (
     <SiteShell>
       <article className="w-full bg-white py-8 sm:py-12">
-        <div className="mx-auto max-w-[820px] px-5 sm:px-8">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-orange link-underline mb-6"
-          >
-            <span aria-hidden="true">&lsaquo;</span>
-            <span>Back to Blog</span>
-          </Link>
-
-          <div className="flex flex-wrap items-center gap-3 mb-3">
-            <span className="rounded-full bg-[#FFF5EE] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-orange">
-              {post.category}
-            </span>
-            <span className="text-[13px] text-[#7A736C]">
-              {post.date} &middot; {post.readTime}
-            </span>
-          </div>
-
-          <h1 className="text-[28px] sm:text-[38px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#152849]">
-            {post.title}
-          </h1>
-
-          <div className="relative mt-7 aspect-[16/9] w-full overflow-hidden rounded-[22px] bg-neutral-100">
-            <Image
-              src={post.imageSrc}
-              alt={post.imageAlt}
-              fill
-              sizes="(max-width: 820px) 100vw, 820px"
-              className="object-cover object-center"
-            />
-          </div>
-
-          <div className="mt-8 space-y-5 text-[16px] leading-[1.78] text-[#3B3530]">
-            {post.content.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </div>
-
-          <div className="mt-10 rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr,300px] gap-12">
             <div>
-              <h2 className="text-[19px] font-semibold text-[#152849]">
-                Need expert advice on your build?
-              </h2>
-              <p className="mt-1 text-[14px] text-[#5B5550]">
-                Speak with Koncept Infratech for transparent planning and BOQ
-                guidance.
-              </p>
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand-orange link-underline mb-6"
+              >
+                <span aria-hidden="true">&lsaquo;</span>
+                <span>Back to Blog</span>
+              </Link>
+
+              <div className="flex flex-wrap items-center gap-3 mb-3">
+                <span className="rounded-full bg-[#FFF5EE] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-orange">
+                  {post.category}
+                </span>
+                <span className="text-[13px] text-[#7A736C]">
+                  {post.date} &middot; {post.readTime}
+                </span>
+              </div>
+
+              <h1 className="text-[28px] sm:text-[38px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#152849]">
+                {post.title}
+              </h1>
+
+              <div className="relative mt-7 aspect-[16/9] w-full overflow-hidden rounded-[22px] bg-neutral-100">
+                <Image
+                  src={post.imageSrc}
+                  alt={post.imageAlt}
+                  fill
+                  sizes="(max-width: 820px) 100vw, 820px"
+                  className="object-cover object-center"
+                />
+              </div>
+
+              <div className="mt-8 space-y-5 text-[16px] leading-[1.78] text-[#3B3530]">
+                {post.content.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+
+              <div className="mt-10 rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-[19px] font-semibold text-[#152849]">
+                    Need expert advice on your build?
+                  </h2>
+                  <p className="mt-1 text-[14px] text-[#5B5550]">
+                    Speak with Koncept Infratech for transparent planning and BOQ
+                    guidance.
+                  </p>
+                </div>
+                <Link
+                  href="/contact"
+                  className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-brand-orange px-6 text-[14px] font-semibold text-white hover:bg-brand-orange-hover"
+                >
+                  <span>Contact Us</span>
+                  <span aria-hidden="true">&rsaquo;</span>
+                </Link>
+              </div>
             </div>
-            <Link
-              href="/contact"
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-brand-orange px-6 text-[14px] font-semibold text-white hover:bg-brand-orange-hover"
-            >
-              <span>Contact Us</span>
-              <span aria-hidden="true">&rsaquo;</span>
-            </Link>
+
+            <aside className="hidden lg:block">
+              <div className="sticky top-24 rounded-[20px] border border-[#EDE1D5] bg-neutral-50 p-6">
+                <h3 className="text-[18px] font-semibold text-[#152849] mb-4">
+                  Quick Inquiry
+                </h3>
+                <p className="text-[14px] text-[#5B5550] mb-6">
+                  Ready to start your project? Let's discuss your requirements.
+                </p>
+                <Link
+                  href="/contact"
+                  className="block w-full text-center h-10 leading-10 rounded-full bg-brand-orange text-[14px] font-semibold text-white hover:bg-brand-orange-hover"
+                >
+                  Get a Consultation
+                </Link>
+              </div>
+            </aside>
           </div>
         </div>
       </article>
 
       <section className="w-full bg-white pb-12">
-        <div className="mx-auto max-w-[820px] px-5 sm:px-8 border-t border-[#EBE4DD] pt-8">
+        <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 border-t border-[#EBE4DD] pt-8">
           <h2 className="text-[20px] font-semibold text-[#152849] mb-5">
             More Articles
           </h2>
