@@ -9,44 +9,51 @@ interface CitiesSectionProps {
   onOpenInquiry: (projectType?: string) => void;
 }
 
-const CITY_CARDS = [
+type CityCard = {
+  name: string;
+  mappedCity: City;
+  key: "bengaluru" | "hyderabad" | "mysuru" | "chennai" | "delhi" | "faridabad";
+  imageSrc?: string;
+};
+
+const CITY_CARDS: CityCard[] = [
   {
     name: "Bengaluru",
-    mappedCity: "Bengaluru" as City,
+    mappedCity: "Bengaluru",
     key: "bengaluru",
     imageSrc: "https://i.pinimg.com/736x/fd/26/bf/fd26bfe88e1a7fcb13f45d42c9d4585c.jpg",
   },
   {
     name: "Hyderabad",
-    mappedCity: "Hyderabad" as City,
+    mappedCity: "Hyderabad",
     key: "hyderabad",
     imageSrc: "https://i.pinimg.com/236x/0c/df/6e/0cdf6e0aca6e533c4bd420ce456c0b24.jpg",
   },
   {
     name: "Mysuru",
-    mappedCity: "Bengaluru" as City,
+    mappedCity: "Bengaluru",
     key: "mysuru",
     imageSrc: "https://i.pinimg.com/736x/b6/aa/ef/b6aaef62403b701eba1968ae1c941b13.jpg",
   },
   {
     name: "Chennai",
-    mappedCity: "Chennai" as City,
+    mappedCity: "Chennai",
     key: "chennai",
     imageSrc: "https://i.pinimg.com/736x/8c/f9/82/8cf982607e17a5598a6bd465946e3710.jpg",
   },
   {
     name: "Delhi",
-    mappedCity: "Delhi NCR" as City,
+    mappedCity: "Delhi NCR",
     key: "delhi",
     imageSrc: "https://i.pinimg.com/736x/4b/34/04/4b3404261f479e2e547f84c01cd32038.jpg",
   },
   {
     name: "Faridabad",
-    mappedCity: "Delhi NCR" as City,
+    mappedCity: "Delhi NCR",
     key: "faridabad",
     imageSrc: "https://i.pinimg.com/1200x/b9/af/75/b9af7560e2480ae1f214f6f4d166fee7.jpg",
   },
-] as const;
+];
 
 export function CitiesSection({
   onSelectCity,
