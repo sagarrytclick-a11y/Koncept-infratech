@@ -1,10 +1,10 @@
 import { CountUp } from "@/components/CountUp";
 
 const STATS = [
-  { value: "3000+", label: "Projects Delivered" },
-  { value: "470+", label: "Quality Checks" },
-  { value: "15Mn+", label: "Sq.ft. Constructed" },
-  { value: "10+", label: "Cities across India" },
+  { value: "4", label: "Core Service Verticals" },
+  { value: "2021", label: "Established Since" },
+  { value: "6+", label: "Leading Corporate Clients" },
+  { value: "360°", label: "End-to-End Solutions" },
 ] as const;
 
 // Splits a stat value like "3000+" into the numeric target (3000)
@@ -18,7 +18,7 @@ function StatNumber({ value }: { value: string }) {
 export function StatsBar() {
   return (
     <section
-      aria-label="Key Construction Metrics"
+      aria-label="Key Company Metrics"
       className="w-full bg-white border-y border-[#E6DFD8]"
     >
       <div className="mx-auto max-w-[1440px]">

@@ -2,25 +2,18 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
-import { CITIES, type City } from "./Header";
-
-interface LeadCtaSectionProps {
-  selectedCity: City;
-  onSelectCity: (city: City) => void;
-}
+import { FORM_SERVICES } from "@/lib/services";
 
 const CTA_STATS = [
-  { value: "470+", label: "Quality Checks" },
-  { value: "100%", label: "Money Safety" },
-  { value: "10+", label: "Cities Served" },
+  { value: "4", label: "Core Service Verticals" },
+  { value: "2021", label: "Serving Since" },
+  { value: "3", label: "Offices in India" },
 ] as const;
 
-export function LeadCtaSection({
-  selectedCity,
-  onSelectCity,
-}: LeadCtaSectionProps) {
+export function LeadCtaSection() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [service, setService] = useState<string>("Safety Solutions");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -36,8 +29,7 @@ export function LeadCtaSection({
         body: JSON.stringify({
           name,
           phone: `+91 ${phone}`,
-          city: selectedCity,
-          projectType: "Home / Commercial Inquiry",
+          projectType: service,
           source: "Home Page Inline CTA",
         }),
       });
@@ -68,10 +60,15 @@ export function LeadCtaSection({
               <h2
                 id="cta-heading"
                 data-reveal
-                className="max-w-[540px] text-[32px] sm:text-[42px] lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#152849]"
+                className="max-w-[560px] text-[32px] sm:text-[42px] lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#152849]"
               >
-                Ready to Turn Your Dream Project into Reality?
+                Ready to Build Safer, Stronger Infrastructure?
               </h2>
+              <p className="mt-4 max-w-[520px] text-[15px] leading-[1.65] text-[#5B5550]">
+                Talk to our team about safety audits, electrical and mechanical
+                systems, civil works, or fire safety management for your
+                facility or project.
+              </p>
 
               <div className="mt-10 lg:mt-16 flex flex-wrap items-center gap-y-5">
                 {CTA_STATS.map((stat, idx) => (
@@ -110,7 +107,11 @@ export function LeadCtaSection({
                       Thank you, {name || "there"}!
                     </p>
                     <p className="mt-1.5 text-sm text-[#5B5550]">
-                      Our {selectedCity} team will contact you shortly.
+                      Our team will contact you shortly regarding{" "}
+                      <span className="font-semibold text-[#152849]">
+                        {service}
+                      </span>
+                      .
                     </p>
                     <button
                       type="button"
@@ -154,14 +155,14 @@ export function LeadCtaSection({
                     </div>
 
                     <select
-                      value={selectedCity}
-                      onChange={(e) => onSelectCity(e.target.value as City)}
-                      aria-label="City"
+                      value={service}
+                      onChange={(e) => setService(e.target.value)}
+                      aria-label="Service"
                       className="h-12 w-full rounded-xl border border-[#E2D6CB] bg-white px-4 text-[14.5px] text-[#152849] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15"
                     >
-                      {CITIES.map((city) => (
-                        <option key={city} value={city}>
-                          {city}
+                      {FORM_SERVICES.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
                         </option>
                       ))}
                     </select>

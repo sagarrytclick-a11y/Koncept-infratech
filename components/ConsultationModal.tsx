@@ -3,13 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
-import { CITIES, type City } from "./Header";
+import { FORM_SERVICES } from "@/lib/services";
 
 interface ConsultationModalProps {
   open: boolean;
   onClose: () => void;
-  selectedCity: City;
-  onSelectCity: (city: City) => void;
   projectType: string;
   onChangeProjectType: (projectType: string) => void;
 }
@@ -17,9 +15,8 @@ interface ConsultationModalProps {
 export function ConsultationModal({
   open,
   onClose,
-  selectedCity,
-  onSelectCity,
   projectType,
+  onChangeProjectType,
 }: ConsultationModalProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -54,7 +51,6 @@ export function ConsultationModal({
         body: JSON.stringify({
           name,
           phone: `+91 ${phone}`,
-          city: selectedCity,
           projectType,
           source: "Get in Touch Modal",
         }),
@@ -94,12 +90,12 @@ export function ConsultationModal({
         className="animate-fade-in relative grid w-full max-w-[820px] grid-cols-1 md:grid-cols-12 overflow-hidden overflow-y-auto max-h-[calc(100svh-2rem)] rounded-[24px] bg-white shadow-[0_28px_80px_rgba(0,0,0,0.35)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Left: Full-Bleed Architectural Photo With Curved Top-Right Corner */}
-        <div className="relative hidden md:block md:col-span-6 min-h-[470px] overflow-hidden bg-white">
+        {/* Left: Photo With Curved Top-Right Corner */}
+        <div className="relative hidden md:block md:col-span-6 min-h-[470px] overflow-hidden bg-[#FFF9F4]">
           <div className="relative h-full w-full overflow-hidden rounded-tr-[120px]">
             <Image
-              src="/modal-showcase.jpg"
-              alt="Modern residential home and commercial building"
+              src="/quality-poster.jpg"
+              alt="Koncept Infratech industrial and infrastructure works"
               fill
               sizes="410px"
               className="object-cover object-center"
@@ -149,8 +145,8 @@ export function ConsultationModal({
                 Request Received!
               </h3>
               <p className="mt-2 text-sm text-[#5B5550]">
-                Thank you, {name || "there"}. Our {selectedCity} team will
-                contact you shortly about{" "}
+                Thank you, {name || "there"}. Our team will contact you shortly
+                about{" "}
                 <span className="font-semibold text-[#152849]">
                   {projectType}
                 </span>
@@ -170,9 +166,9 @@ export function ConsultationModal({
                 id="consultation-modal-title"
                 className="pr-8 text-[22px] sm:text-[24px] font-semibold leading-[1.28] tracking-[-0.02em] text-[#1F1B18] mb-7"
               >
-                The Construction Company
+                Safety, Electrical, Mechanical
                 <br />
-                for Homes &amp; Commercial Projects
+                &amp; Civil Works for Your Project
               </h2>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -214,15 +210,15 @@ export function ConsultationModal({
 
                 <div className="relative">
                   <select
-                    id="inquiry-city"
-                    value={selectedCity}
-                    onChange={(e) => onSelectCity(e.target.value as City)}
-                    aria-label="City"
+                    id="inquiry-service"
+                    value={projectType}
+                    onChange={(e) => onChangeProjectType(e.target.value)}
+                    aria-label="Service"
                     className="h-12 w-full appearance-none rounded-[12px] border border-[#DDD6CE] bg-white pl-4 pr-10 text-[15px] text-[#1F1B18] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15"
                   >
-                    {CITIES.map((city) => (
-                      <option key={city} value={city}>
-                        {city}
+                    {FORM_SERVICES.map((service) => (
+                      <option key={service} value={service}>
+                        {service}
                       </option>
                     ))}
                   </select>

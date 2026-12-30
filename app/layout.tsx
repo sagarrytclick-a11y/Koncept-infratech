@@ -13,11 +13,15 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Koncept Infratech | Homes & Commercial Construction",
+  title: "Koncept Infratech | Safety, Electrical, Mechanical & Civil Works",
   description:
-    "Koncept Infratech — Tech-enabled construction company for residential homes and commercial spaces with transparent pricing and on-time delivery.",
+    "Koncept Infratech Private Limited delivers industrial safety consulting, audits, fire safety management, electrical, mechanical, and civil infrastructure solutions across India.",
   icons: {
-    icon: "/logo-mark.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/logo-mark.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/apple-icon.png",
   },
 };
 

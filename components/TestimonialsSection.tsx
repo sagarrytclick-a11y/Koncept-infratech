@@ -1,130 +1,95 @@
-import Image from "next/image";
-import Marquee from "react-fast-marquee";
+const VALUES = [
+  {
+    title: "Trust",
+    description:
+      "Strive to build long term relationships and provide quality advice in all situations.",
+  },
+  {
+    title: "Value Creation",
+    description:
+      "Design solutions which are innovative, practical and create value which exceed client expectations.",
+  },
+  {
+    title: "Integrity",
+    description:
+      "Deliver advisory services by following transparent processes and keep client interests at the forefront.",
+  },
+  {
+    title: "Passion",
+    description:
+      "What sets us apart is our passion for excellence, our drive to be the best, to work with the best people.",
+  },
+] as const;
 
-const TESTIMONIALS = [
-  {
-    name: "Vikram Mehta",
-    project: "Independent Villa · G+2",
-    city: "Bengaluru",
-    quote:
-      "Every stage from soil testing to final painting stayed on schedule. Clear weekly progress updates meant we never had to worry about site surprises.",
-    imageSrc: "https://i.pinimg.com/736x/64/e2/16/64e216a52611521373d5a3ca713c2896.jpg",
-  },
-  {
-    name: "Priya Nair",
-    project: "Duplex Home · 3,200 Sqft",
-    city: "Hyderabad",
-    quote:
-      "Their engineers caught small alignment issues before casting and explained every material brand in our BOQ transparently.",
-    imageSrc: "https://i.pinimg.com/736x/73/36/bd/7336bdb26969eaa58a9d5832643066cb.jpg",
-  },
-  {
-    name: "Rohan Sharma",
-    project: "Commercial Office · 12,000 Sqft",
-    city: "Delhi NCR",
-    quote:
-      "Single-point accountability saved us months of vendor coordination. Our workspace was handed over clean, compliant, and ready to occupy.",
-    imageSrc: "https://i.pinimg.com/1200x/fe/92/21/fe9221e2792c6cb281bb5fdbcd1e0315.jpg",
-  },
-  {
-    name: "Anita Desai",
-    project: "Bungalow · 4,500 Sqft",
-    city: "Mumbai",
-    quote:
-      "The precision in execution and the quality of materials used exceeded our expectations. Highly recommended.",
-    imageSrc: "https://i.pinimg.com/736x/9d/77/e0/9d77e07c0a5325b47480250e7a9b5c3d.jpg",
-  },
-  {
-    name: "Amit Patel",
-    project: "Corporate Hub · 20,000 Sqft",
-    city: "Ahmedabad",
-    quote:
-      "Professionalism at its best. They delivered the project on time despite the complex design requirements.",
-    imageSrc: "https://i.pinimg.com/736x/a7/70/7f/a7707fbf2edc4f243266eb19e588afb6.jpg",
-  },
-  {
-    name: "Dr. Ananya Reddy",
-    project: "Commercial Clinic · 3,500 Sqft",
-    city: "Hyderabad",
-    quote:
-      "A stress-free experience from planning to handover. The attention to detail in the interior finishing was remarkable.",
-    imageSrc: "https://i.pinimg.com/736x/3b/c0/e7/3bc0e7540de5f4d9d37196331282dc99.jpg",
-  },
+const PHILOSOPHY = [
+  "We firmly believe that we need to add value to be of value.",
+  "We are resolute to uphold the highest professional standards, integrity and transparency.",
+  "For us, the client's interest is supreme.",
+  "We endeavor to excel across all aspects of our business at all times.",
+  "Our innovative ideas and pragmatic approach aim to create sustainable value for our clients.",
+  "We epitomize perpetual enthusiasm and energy in whatever we pursue.",
 ] as const;
 
 export function TestimonialsSection() {
   return (
     <section
-      id="testimonials"
-      aria-labelledby="testimonials-heading"
-      className="w-full bg-white py-12"
+      id="values"
+      aria-labelledby="values-heading"
+      className="w-full bg-white py-8 sm:py-10"
     >
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <div className="mb-8">
+        <div className="mb-6">
           <h2
-            id="testimonials-heading"
+            id="values-heading"
             data-reveal
             className="text-[28px] sm:text-[34px] lg:text-[36px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#152849]"
           >
-            What Our Clients Say
+            Values &amp; Philosophy
           </h2>
-          <p className="mt-2 text-[14.5px] sm:text-[15.5px] text-[#5B5550]">
-            Homeowners and business leaders who trusted Koncept Infratech with
-            their build.
+          <p className="mt-2 max-w-[700px] text-[14.5px] sm:text-[15.5px] text-[#5B5550]">
+            An energetic team offering quality, knowledge and deep client
+            servicing skills.
           </p>
         </div>
 
-        <Marquee gradient={false} speed={30} pauseOnHover className="py-4">
-          {TESTIMONIALS.map((item, index) => (
-            <article
-              key={index}
-              data-reveal
-              className="mx-3 flex w-[280px] min-[420px]:w-[350px] sm:w-[400px] flex-col justify-between rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 sm:p-7 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_12px_30px_rgba(21,40,73,0.06)]"
-            >
-              <div>
-                <div
-                  className="flex items-center gap-1 text-[#F5B700] mb-4"
-                  aria-label="5 out of 5 stars"
-                >
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <svg
-                      key={i}
-                      className="h-4 w-4 fill-current"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                    >
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                    </svg>
-                  ))}
-                </div>
-
-                <p className="text-[14.5px] sm:text-[15px] leading-[1.65] text-[#2A2520]">
-                  &ldquo;{item.quote}&rdquo;
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {VALUES.map((value) => (
+              <article
+                key={value.title}
+                data-reveal
+                className="flex flex-col rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_12px_30px_rgba(21,40,73,0.06)]"
+              >
+                <h3 className="text-[19px] font-semibold text-[#152849]">
+                  {value.title}
+                </h3>
+                <p className="mt-2.5 text-[13.5px] leading-[1.65] text-[#5B5550]">
+                  {value.description}
                 </p>
-              </div>
+              </article>
+            ))}
+          </div>
 
-              <div className="mt-6 flex items-center gap-3 border-t border-[#EAE0D6] pt-4">
-                <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-md">
-                  <Image
-                    src={item.imageSrc}
-                    alt={item.name}
-                    fill
-                    className="object-cover"
-                    sizes="40px"
-                  />
-                </div>
-                <div>
-                  <p className="text-[14px] font-semibold text-[#152849]">
-                    {item.name}
-                  </p>
-                  <p className="text-[12.5px] text-[#6B645E]">
-                    {item.project} &middot; {item.city}
-                  </p>
-                </div>
-              </div>
-            </article>
-          ))}
-        </Marquee>
+          <article
+            data-reveal
+            className="lg:col-span-7 rounded-[20px] border border-[#E7D8CB] bg-gradient-to-br from-[#152849] via-[#1b3a66] to-[#0d1b33] p-7 sm:p-9 text-white"
+          >
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold">
+              Our Philosophy
+            </p>
+            <ul className="mt-5 space-y-3.5">
+              {PHILOSOPHY.map((line) => (
+                <li
+                  key={line}
+                  className="flex items-start gap-3 text-[14.5px] leading-[1.6] text-white/85"
+                >
+                  <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-orange" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
   );

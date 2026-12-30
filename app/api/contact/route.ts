@@ -5,7 +5,6 @@ interface ContactPayload {
   name?: string;
   phone?: string;
   email?: string;
-  city?: string;
   projectType?: string;
   message?: string;
   source?: string;
@@ -38,7 +37,6 @@ export async function POST(request: Request) {
   const name = (body.name ?? "").trim();
   const phone = (body.phone ?? "").trim();
   const email = (body.email ?? "").trim();
-  const city = (body.city ?? "Not specified").trim();
   const projectType = (body.projectType ?? "General Inquiry").trim();
   const message = (body.message ?? "").trim();
   const source = (body.source ?? "Website Form").trim();
@@ -95,7 +93,7 @@ export async function POST(request: Request) {
       auth: { user, pass },
     });
 
-    const subject = `New Lead (${city}) — ${projectType} | Koncept Infratech`;
+    const subject = `New Lead — ${projectType} | Koncept Infratech`;
 
     const text = [
       `New inquiry received from Koncept Infratech website`,
@@ -104,8 +102,7 @@ export async function POST(request: Request) {
       `Name: ${name}`,
       `Phone: ${phone}`,
       `Email: ${email || "Not provided"}`,
-      `City: ${city}`,
-      `Project Type: ${projectType}`,
+      `Service: ${projectType}`,
       `Message: ${message || "None"}`,
     ].join("\n");
 
@@ -129,11 +126,7 @@ export async function POST(request: Request) {
             <td style="padding: 8px 12px; border: 1px solid #ede1d5;">${escapeHtml(email || "Not provided")}</td>
           </tr>
           <tr>
-            <td style="padding: 8px 12px; border: 1px solid #ede1d5; background: #fff9f4; font-weight: bold;">City</td>
-            <td style="padding: 8px 12px; border: 1px solid #ede1d5;">${escapeHtml(city)}</td>
-          </tr>
-          <tr>
-            <td style="padding: 8px 12px; border: 1px solid #ede1d5; background: #fff9f4; font-weight: bold;">Project Type</td>
+            <td style="padding: 8px 12px; border: 1px solid #ede1d5; background: #fff9f4; font-weight: bold;">Service</td>
             <td style="padding: 8px 12px; border: 1px solid #ede1d5;">${escapeHtml(projectType)}</td>
           </tr>
           <tr>

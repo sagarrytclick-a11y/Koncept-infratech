@@ -22,8 +22,8 @@ export function BlogSection() {
               Latest from Our Blog
             </h2>
             <p className="mt-2 text-[14.5px] sm:text-[15.5px] text-[#5B5550]">
-              Practical guides on construction costs, quality checks, and
-              commercial planning.
+              Practical insights on industrial safety, fire safety, electrical
+              systems, and civil infrastructure.
             </p>
           </div>
 

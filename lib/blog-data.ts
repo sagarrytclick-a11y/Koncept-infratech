@@ -2,7 +2,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
-  category: "Planning" | "Cost Guide" | "Quality" | "Commercial";
+  category: "Safety" | "Fire Safety" | "Electrical" | "Civil Works";
   date: string;
   readTime: string;
   imageSrc: string;
@@ -12,103 +12,107 @@ export interface BlogPost {
 
 export const BLOG_POSTS: readonly BlogPost[] = [
   {
-    slug: "complete-guide-to-home-construction-cost-in-india",
-    title: "Complete Guide to Home Construction Cost in India (2026)",
+    slug: "how-regular-safety-audits-protect-workforce-and-operations",
+    title: "How Regular Safety Audits Protect Your Workforce and Operations",
     excerpt:
-      "Understand per-sq.ft. budgets, material grades, foundation allowances, and how a detailed BOQ protects you from cost overruns.",
-    category: "Cost Guide",
-    date: "December 12, 2026",
-    readTime: "6 min read",
-    imageSrc: "/project-harini.jpg",
-    imageAlt: "Modern two-story duplex home exterior",
-    content: [
-      "Planning a home budget starts well before excavation. Across major Indian cities, turnkey construction cost typically varies by structural soil conditions, built-up area, architectural complexity, and finishing specifications.",
-      "Always request an itemized Bill of Quantities (BOQ) rather than relying on a single lump-sum rate. A proper BOQ lists steel grades, cement brands, plumbing pipe classes, electrical conduit standards, flooring allowances, and window profiles upfront.",
-      "Break payments into verified construction milestones—foundation, plinth, slab casting, brickwork, MEP rough-ins, plastering, flooring, and final handover. Tying each disbursement to documented engineering checks keeps both timelines and cash flow transparent.",
-      "Setting aside a small contingency buffer (typically 5–8%) for optional design upgrades or municipal utility fees ensures a smooth, stress-free build from groundbreaking to moving day.",
-    ],
-  },
-  {
-    slug: "essential-quality-checks-before-slab-casting",
-    title: "Essential Quality Checks Before Every Slab Casting",
-    excerpt:
-      "From rebar spacing and cover blocks to shuttering alignment and concrete slump tests, here is what engineers inspect before pouring.",
-    category: "Quality",
-    date: "December 4, 2026",
+      "From lifting tools and pressure vessels to structural stability, regular inspections catch hazards before they become incidents.",
+    category: "Safety",
+    date: "December 22, 2026",
     readTime: "5 min read",
-    imageSrc: "/project-office.jpg",
-    imageAlt: "Multi-story concrete construction site with tower crane",
+    imageSrc: "/hero-poster.jpg",
+    imageAlt: "Industrial infrastructure and construction site",
     content: [
-      "Slab casting is one of the most critical structural milestones in any residential or commercial building. Once concrete sets, hidden defects become expensive to rectify.",
-      "Before pouring begins, site engineers verify formwork plumb, prop bracing, and leak-proof joints. Next comes bar-bending schedule verification—checking main steel diameter, stirrup spacing, lap lengths, and crank locations against structural drawings.",
-      "Proper cover blocks maintain uniform protection around reinforcement bars, preventing corrosion over decades. Electrical conduits and plumbing sleeves must also be pressure-checked and tied securely so they do not shift during vibration.",
-      "Finally, batch quality, water-cement ratio, slump testing, cube sampling, and continuous curing for the recommended duration safeguard compressive strength across the entire floor plate.",
+      "Industrial and infrastructure operations depend on equipment that works safely every single day. Routine safety audits create a structured way to verify that machinery, lifting arrangements, and structures remain fit for purpose.",
+      "A professional audit covers lifts and hoists, lifting tools such as EOT cranes, mobile cranes, hydras, forklifts, wire rope slings, D-shackles, lifting beams, chain pulley blocks, and hydraulic jacks, along with pressure vessels and dangerous machines.",
+      "Structural stability checks of buildings and facilities are equally important. Documented inspections help identify corrosion, overload risks, foundation issues, and other hidden concerns before they escalate.",
+      "At Koncept Infratech, our audit teams use calibrated inspection equipment and practical checklists to give you clear findings, prioritised recommendations, and a roadmap for corrective action.",
     ],
   },
   {
-    slug: "planning-modern-commercial-spaces-for-long-term-roi",
-    title: "Planning Modern Commercial Spaces for Long-Term ROI",
+    slug: "fire-safety-management-complete-scope-for-industrial-facilities",
+    title: "Fire Safety Management: A Complete Scope for Industrial Facilities",
     excerpt:
-      "Key architectural, MEP, parking, and daylight decisions that improve tenant comfort and operating efficiency in commercial builds.",
-    category: "Commercial",
-    date: "November 26, 2026",
+      "Detection, suppression, extinguishers, passive protection, and emergency planning work together to protect people and assets.",
+    category: "Fire Safety",
+    date: "December 15, 2026",
     readTime: "5 min read",
-    imageSrc: "/project-school.jpg",
-    imageAlt: "Modern curved glass commercial campus building",
+    imageSrc: "/quality-poster.jpg",
+    imageAlt: "Industrial safety and quality inspection background",
     content: [
-      "Successful commercial buildings balance immediate construction budgets with decades of operating performance. Smart orientation, deep shading fins, and high-performance glazing reduce cooling loads while filling interiors with natural light.",
-      "Column-free floor plates and standardized service shafts make it dramatically easier to adapt offices, clinics, retail stores, or classrooms as tenant needs evolve over time.",
-      "Dedicated fire-safety routing, accessible ramps, stormwater harvesting, EV-ready parking bays, and reliable vertical circulation directly boost occupancy rates and asset resale value.",
-      "Working with a single turnkey partner streamlines architectural coordination, statutory approvals, vendor scheduling, and milestone delivery—getting commercial spaces revenue-ready faster.",
+      "Effective fire safety is never a single product or installation — it is an integrated management system covering prevention, detection, suppression, evacuation, and preparedness.",
+      "The scope begins with fire hazard identification and life safety planning, followed by fire detection and alarm systems that provide early warning and clear evacuation direction.",
+      "Active protection includes fire fighting systems, gas suppression systems for critical areas, and properly selected fire extinguishers maintained across the facility. Passive fire protection contains smoke and fire spread through compartmentation and fire-rated construction.",
+      "Finally, emergency management brings the system together through response procedures, training, drills, and clear responsibilities so your team knows exactly what to do when every second counts.",
     ],
   },
   {
-    slug: "turnkey-vs-labour-contract-which-should-you-choose",
-    title: "Turnkey vs. Labour Contract: Which Should You Choose?",
+    slug: "electrical-safety-and-energy-efficiency-in-industrial-facilities",
+    title: "Electrical Safety & Energy Efficiency in Industrial Facilities",
     excerpt:
-      "Compare accountability, procurement effort, timeline certainty, and hidden risks before selecting your construction model.",
-    category: "Planning",
-    date: "November 18, 2026",
+      "Reliable power distribution, proper installation, and energy-efficient design reduce downtime, risk, and operating costs.",
+    category: "Electrical",
+    date: "December 8, 2026",
     readTime: "4 min read",
-    imageSrc: "/project-gururaj.jpg",
-    imageAlt: "Five-story beige and terracotta commercial building",
+    imageSrc: "/quality-poster.jpg",
+    imageAlt: "Industrial electrical and infrastructure systems",
     content: [
-      "Homeowners building on an independent plot generally choose between a labour-only contract and a turnkey design-and-build contract.",
-      "Under a labour-only contract, you personally source cement, steel, sand, aggregates, tiles, fixtures, and subcontractors. While it appears cheaper initially, material wastage, transport delays, and coordination gaps often push total expenses higher.",
-      "With a turnkey model, one accountable team manages design, engineering, procurement, site supervision, quality audits, and handover under a fixed specification schedule.",
-      "If you value predictable timelines, documented quality checks, and single-point accountability without spending months chasing vendors, turnkey construction is usually the stronger choice.",
+      "Electrical systems are the backbone of industrial and infrastructure operations. A well-engineered installation supports uptime, protects personnel, and creates a foundation for future expansion.",
+      "From electrical design and engineering to installation and maintenance, every stage should follow applicable safety codes and site-specific load requirements. Power distribution solutions must be properly sized, protected, and documented.",
+      "Energy efficiency is another important dimension. Thoughtful design of lighting, motors, transformers, and distribution networks can reduce losses and lower long-term operating costs without compromising reliability.",
+      "Regular maintenance and inspection help identify loose connections, overheating, insulation deterioration, and other issues early — preventing unexpected failures and electrical hazards.",
     ],
   },
   {
-    slug: "modern-interior-design-trends-2027",
-    title: "Modern Interior Design Trends for 2027",
+    slug: "role-of-civil-works-in-roads-and-hydro-infrastructure",
+    title: "Building Safer Roads & Hydro Infrastructure: The Role of Civil Works",
     excerpt:
-      "Discover the latest color palettes, materials, and layout innovations reshaping home interiors this year.",
-    category: "Planning",
-    date: "January 15, 2027",
+      "Structural design, construction management, and infrastructure development come together to deliver durable public assets.",
+    category: "Civil Works",
+    date: "December 1, 2026",
     readTime: "5 min read",
-    imageSrc: "https://i.pinimg.com/736x/49/53/81/495381d0a41226f6541977ccb6e97482.jpg",
-    imageAlt: "Sunlit living room with modern furniture",
+    imageSrc: "/hero-poster.jpg",
+    imageAlt: "Multi-storey civil construction project",
     content: [
-      "Stepping into our new home felt surreal",
-      "The fresh spaces combine functionality with aesthetic appeal, creating environments that inspire daily life.",
+      "Civil works form the backbone of national infrastructure — from roads and transport corridors to hydro power projects and public facilities. Every asset depends on sound structural design and disciplined execution.",
+      "Structural design and engineering must account for site conditions, material behaviour, loading requirements, and long-term durability. Clear drawings and specifications help avoid costly rework during construction.",
+      "Construction management keeps schedules, quality, and safety aligned on site. Coordinating contractors, materials, inspections, and statutory clearances ensures projects progress smoothly from mobilisation to handover.",
+      "Beyond new builds, renovation and restoration of existing buildings and structures extend asset life and improve safety. A single accountable partner across design, construction, and quality control makes delivery more predictable.",
     ],
   },
   {
-    slug: "cost-savings-transparent-procurement",
-    title: "Cost Savings Through Transparent Procurement",
+    slug: "ehs-systems-and-safety-culture-building-a-zero-harm-workplace",
+    title: "EHS Systems & Safety Culture: Building a Zero-Harm Workplace",
     excerpt:
-      "How detailed BOQs and vendor comparisons reduce unexpected expenses during construction.",
-    category: "Cost Guide",
-    date: "January 8, 2027",
-    readTime: "4 min read",
-    imageSrc: "https://i.pinimg.com/736x/0c/03/9c/0c039cbac7cd317d64ebc5caf5af8496.jpg",
-    imageAlt: "Spreadsheet with cost breakdowns and line items",
+      "Strong EHS manuals, safety perception gap analysis, and hands-on training turn safety policies into everyday practice.",
+    category: "Safety",
+    date: "November 24, 2026",
+    readTime: "5 min read",
+    imageSrc: "/quality-poster.jpg",
+    imageAlt: "Large infrastructure and institutional construction project",
     content: [
-      "They were upfront about every cost",
-      "Transparent pricing and milestone-based payments prevent budget surprises and build trust between clients and builders.",
+      "Safety policies only deliver results when they are understood and practised by every person on site. Building a strong safety culture requires both robust systems and genuine workforce engagement.",
+      "An EHS system and manual provide the framework — roles, responsibilities, procedures, reporting, and emergency protocols. But implementation is where real change happens.",
+      "Safety culture and safety perception gap analysis help leaders understand how employees actually experience safety on the ground. Benchmarking against good practices reveals where awareness, supervision, or communication needs strengthening.",
+      "Regular training, toolbox talks, hazard identification exercises, and visible leadership commitment turn safety standards into daily habits — reducing incidents and building a more resilient organisation.",
     ],
-  }
+  },
+  {
+    slug: "statutory-compliance-for-factories-and-mines-what-employers-should-know",
+    title: "Statutory Compliance for Factories and Mines: What Employers Should Know",
+    excerpt:
+      "Understanding workmen and occupational safety obligations helps organisations stay compliant and protect their people.",
+    category: "Safety",
+    date: "November 17, 2026",
+    readTime: "4 min read",
+    imageSrc: "/hero-poster.jpg",
+    imageAlt: "Infrastructure and industrial project site",
+    content: [
+      "Factories and mines operate under a range of statutory safety and occupational health requirements. Staying compliant is both a legal obligation and a practical way to reduce operational risk.",
+      "Compliance begins with understanding which rules apply to your operations, equipment, and workforce. Documentation, inspections, training records, and emergency preparedness are common areas that require ongoing attention.",
+      "Independent safety audits and gap assessments help identify where systems and practices fall short of requirements. Clear, prioritised action plans make it easier to close gaps before inspections or incidents occur.",
+      "Koncept Infratech supports organisations with workmen and occupational safety, statutory compliance for factories and mines, and audit and training services — helping teams build safer, inspection-ready operations.",
+    ],
+  },
 ] as const;
 
 export function getBlogPost(slug: string): BlogPost | undefined {

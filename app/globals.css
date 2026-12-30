@@ -145,3 +145,71 @@ body {
     background-position: 200% center;
   }
 }
+
+/* Rotating hero orbit visual. */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbit-spin 24s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin-reverse 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit,
+  .animate-orbit-reverse {
+    animation: none;
+  }
+}
+
+/* Header nav pill hover: orange background with top accent strip. */
+.nav-pill {
+  position: relative;
+  border-radius: 10px;
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
+  color: #152849;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-pill::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: -18px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--brand-orange);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-pill:hover,
+.nav-pill:focus-visible,
+.nav-pill[aria-expanded="true"],
+.nav-pill.is-active {
+  background: var(--brand-orange);
+  color: #ffffff;
+}
+
+.nav-pill:hover::before,
+.nav-pill:focus-visible::before,
+.nav-pill[aria-expanded="true"]::before,
+.nav-pill.is-active::before {
+  opacity: 1;
+  transform: scaleX(1);
+}

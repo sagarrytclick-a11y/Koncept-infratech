@@ -94,11 +94,11 @@ async function BlogDetailContent({ slug }: { slug: string }) {
               <div className="mt-10 rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
                   <h2 className="text-[19px] font-semibold text-[#152849]">
-                    Need expert advice on your build?
+                    Need expert advice on safety or infrastructure works?
                   </h2>
                   <p className="mt-1 text-[14px] text-[#5B5550]">
-                    Speak with Koncept Infratech for transparent planning and BOQ
-                    guidance.
+                    Speak with Koncept Infratech for safety audits, consultancy,
+                    and project execution guidance.
                   </p>
                 </div>
                 <Link
@@ -117,7 +117,7 @@ async function BlogDetailContent({ slug }: { slug: string }) {
                   Quick Inquiry
                 </h3>
                 <p className="text-[14px] text-[#5B5550] mb-6">
-                  Ready to start your project? Let's discuss your requirements.
+                  Ready to discuss your safety or infrastructure requirement?
                 </p>
                 <Link
                   href="/contact"

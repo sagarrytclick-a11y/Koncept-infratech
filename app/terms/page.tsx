@@ -10,23 +10,23 @@ export const metadata: Metadata = {
 const SECTIONS = [
   {
     heading: "Use of Website",
-    body: "By accessing this website, you agree to use its content solely for informational purposes regarding residential and commercial construction services offered by Koncept Infratech.",
+    body: "By accessing this website, you agree to use its content solely for informational purposes regarding safety consulting, audits, fire safety management, and electrical, mechanical, and civil works services offered by Koncept Infratech Private Limited.",
   },
   {
-    heading: "Estimates & Project Proposals",
-    body: "Any budgets, area references, timelines, or package descriptions displayed online are indicative. Final pricing, scope, material brands, and delivery schedules are governed strictly by the executed project agreement and Bill of Quantities (BOQ).",
+    heading: "Proposals & Scope of Work",
+    body: "Any service descriptions, timelines, or scope summaries displayed online are indicative. Final scope, commercials, deliverables, and schedules are governed strictly by the executed service agreement or work order issued by Koncept Infratech Private Limited.",
   },
   {
     heading: "Intellectual Property",
-    body: "All branding, logos, layouts, written guides, and visual media displayed on this website belong to Koncept Infratech or their respective licensed owners and may not be reproduced or redistributed without prior written permission.",
+    body: "All branding, logos, layouts, written content, and visual media displayed on this website belong to Koncept Infratech Private Limited or their respective licensed owners and may not be reproduced without written permission.",
   },
   {
-    heading: "User Submissions",
-    body: "When submitting contact forms or callback requests, you agree to provide accurate details and authorize Koncept Infratech representatives to reach out regarding your requested construction inquiry.",
+    heading: "Limitation of Liability",
+    body: "Information on this website is provided on an as-is basis. Koncept Infratech Private Limited shall not be liable for any loss arising from reliance on general website content without a formal engagement or site-specific assessment.",
   },
   {
-    heading: "Changes to Terms",
-    body: "Koncept Infratech may update these Terms & Conditions periodically to reflect service or regulatory updates. Continued use of the website constitutes acceptance of the revised terms.",
+    heading: "Governing Law",
+    body: "These terms are governed by the laws of India, and any disputes are subject to the jurisdiction of the competent courts in Bihar, India.",
   },
 ] as const;
 
@@ -35,8 +35,8 @@ export default function TermsPage() {
     <LegalPageLayout
       eyebrow="Legal"
       title="Terms & Conditions"
-      updatedAt="December 29, 2026"
-      intro="Please review these terms carefully before using the Koncept Infratech website or submitting project inquiries. (Sample draft — review with legal counsel before production launch.)"
+      updatedAt="December 2026"
+      intro="Please read these terms carefully before using the Koncept Infratech website or submitting an inquiry."
       sections={SECTIONS}
     />
   );

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { SiteShell } from "@/components/SiteShell";
 import { BLOG_POSTS } from "@/lib/blog-data";
 
-const CATEGORIES = ["All", "Cost Guide", "Quality", "Commercial", "Planning"] as const;
+const CATEGORIES = ["All", "Safety", "Fire Safety", "Electrical", "Civil Works"] as const;
 
 export function BlogListClient() {
   const [selected, setSelected] = useState<(typeof CATEGORIES)[number]>("All");
@@ -24,11 +24,11 @@ export function BlogListClient() {
             Koncept Infratech Blog
           </p>
           <h1 className="text-[32px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849]">
-            Construction Guides &amp; Insights
+            Safety &amp; Infrastructure Insights
           </h1>
           <p className="mt-3 max-w-[620px] text-[15.5px] leading-[1.65] text-[#5B5550]">
-            Practical articles covering construction budgets, slab quality
-            checks, turnkey contracts, and modern commercial architecture.
+            Practical articles on industrial safety, fire safety management,
+            electrical systems, and civil infrastructure development.
           </p>
 
           {/* Category Filters */}
