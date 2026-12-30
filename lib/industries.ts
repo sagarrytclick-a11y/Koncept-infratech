@@ -28,7 +28,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Mechanical Services",
     ],
-    image: "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    image: "https://i.pinimg.com/736x/c5/97/c4/c597c4708f5c84e3068bea03a1e51e7a.jpg",
     imageAlt: "Manufacturing plant and industrial infrastructure",
   },
   {
@@ -49,7 +49,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Safety Training & Consultancy",
     ],
-    image: "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    image: "https://i.pinimg.com/736x/99/c4/ba/99c4bae4f9759aaa6eddc0d339ccd5bf.jpg",
     imageAlt: "Oil and gas industrial facility",
   },
   {
@@ -70,7 +70,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Electrical Works",
       "Audits & Inspection",
     ],
-    image: "/project-office.jpg",
+    image: "https://i.pinimg.com/736x/13/c8/6e/13c86e59db06f442a4cca573feaeec46.jpg",
     imageAlt: "Power plant and infrastructure construction",
   },
   {
@@ -91,7 +91,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Civil Works",
       "Audits & Inspection",
     ],
-    image: "https://i.pinimg.com/1200x/ad/94/47/ad944700a64af775ef3fa4f84a3c3fd4.jpg",
+    image: "https://i.pinimg.com/736x/9d/c9/58/9dc958eb929448ef8eb0524a8e2ef8c9.jpg",
     imageAlt: "Solar and commercial energy infrastructure",
   },
   {
@@ -112,7 +112,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Electrical Works",
       "Mechanical Services",
     ],
-    image: "https://i.pinimg.com/1200x/39/df/a4/39dfa41d3563f27fa056f90f67fcf693.jpg",
+    image: "https://i.pinimg.com/736x/9b/e6/85/9be685df6dbf3ff11932f7028db106e5.jpg",
     imageAlt: "Metro station and public transport infrastructure",
   },
   {
@@ -133,7 +133,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Electrical Works",
     ],
-    image: "https://i.pinimg.com/1200x/39/df/a4/39dfa41d3563f27fa056f90f67fcf693.jpg",
+    image: "https://i.pinimg.com/736x/6f/8e/11/6f8e11a48f77e60f058b72bc1e10bc3e.jpg",
     imageAlt: "Railway station and public infrastructure",
   },
   {
@@ -154,7 +154,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Mechanical Services",
       "Audits & Inspection",
     ],
-    image: "https://i.pinimg.com/1200x/39/df/a4/39dfa41d3563f27fa056f90f67fcf693.jpg",
+    image: "https://i.pinimg.com/736x/95/d4/c7/95d4c7e89a931461cba4f88150a01bbe.jpg",
     imageAlt: "Airport terminal building",
   },
   {
@@ -175,7 +175,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Safety Solutions",
       "Electrical Works",
     ],
-    image: "/hero-poster.jpg",
+    image: "https://i.pinimg.com/736x/b7/02/0f/b7020f2ba2964e852bfcd2c61cba64bd.jpg",
     imageAlt: "Warehouse and logistics infrastructure",
   },
   {
@@ -196,7 +196,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Civil Works",
     ],
-    image: "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    image: "https://i.pinimg.com/736x/68/63/dc/6863dc5f3f2c2a7d0a2e58d277486bfa.jpg",
     imageAlt: "Cement plant industrial structure",
   },
   {
@@ -217,7 +217,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Safety Training & Consultancy",
     ],
-    image: "/project-gururaj.jpg",
+    image: "https://i.pinimg.com/736x/17/70/b0/1770b09928998ff39cae991f040f73a4.jpg",
     imageAlt: "Steel plant and commercial infrastructure",
   },
   {
@@ -238,7 +238,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Mechanical Services",
       "Audits & Inspection",
     ],
-    image: "https://i.pinimg.com/1200x/ad/94/47/ad944700a64af775ef3fa4f84a3c3fd4.jpg",
+    image: "https://i.pinimg.com/736x/5f/ff/8d/5fff8d7a9d3a789dc52504ac772e7974.jpg",
     imageAlt: "Pharmaceutical facility building",
   },
   {
@@ -259,7 +259,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Mechanical Services",
       "Safety Solutions",
     ],
-    image: "/project-school.jpg",
+    image: "https://i.pinimg.com/736x/2d/8f/f5/2d8ff51d4263e7702966d59bc802bdea.jpg",
     imageAlt: "Hospital and healthcare facility",
   },
   {
@@ -280,7 +280,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Safety Training & Consultancy",
     ],
-    image: "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    image: "https://i.pinimg.com/736x/cd/78/dc/cd78dc82a10baf622ce8fb0261136242.jpg",
     imageAlt: "Mining and heavy industrial operations",
   },
   {
@@ -301,7 +301,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Audits & Inspection",
       "Safety Training & Consultancy",
     ],
-    image: "/project-gururaj.jpg",
+    image: "https://i.pinimg.com/736x/c2/69/37/c26937ce4494cc153173138fd70d6cd1.jpg",
     imageAlt: "Construction project site",
   },
   {
@@ -322,7 +322,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Audits & Inspection",
       "Fire Safety Management",
     ],
-    image: "https://i.pinimg.com/1200x/ad/94/47/ad944700a64af775ef3fa4f84a3c3fd4.jpg",
+    image: "https://i.pinimg.com/736x/53/60/cb/5360cbd2fd975069f782feef41ae56cd.jpg",
     imageAlt: "Large infrastructure development project",
   },
   {
@@ -343,7 +343,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Mechanical Services",
       "Safety Solutions",
     ],
-    image: "/hero-poster.jpg",
+    image: "https://i.pinimg.com/736x/44/db/13/44db13c82ff02c5fc41d488f78590006.jpg",
     imageAlt: "Automated industrial facility",
   },
   {
@@ -364,7 +364,7 @@ export const INDUSTRIES: readonly Industry[] = [
       "Audits & Inspection",
       "Safety Training & Consultancy",
     ],
-    image: "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    image: "https://i.pinimg.com/736x/29/7f/f8/297ff80f10fd5e98b7f078a40a9d7e28.jpg",
     imageAlt: "Coal handling and industrial infrastructure",
   },
 ] as const;
