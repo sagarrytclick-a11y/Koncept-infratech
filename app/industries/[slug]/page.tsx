@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/SiteShell";
+import { DetailHero } from "@/components/DetailHero";
+import { ChevronRightIcon } from "@/components/icons";
 import { INDUSTRIES, getIndustry } from "@/lib/industries";
 import { SERVICE_OPTIONS } from "@/lib/services";
 
@@ -26,19 +27,7 @@ export async function generateMetadata({
   };
 }
 
-const SERVICE_DESCRIPTIONS: Record<string, string> = {
-  "Safety Solutions":
-    "Safety program management, risk assessment, training, equipment supply and emergency response planning.",
-  "Electrical Works":
-    "Electrical design, installation, maintenance, power distribution and energy efficiency solutions.",
-  "Mechanical Services":
-    "HVAC, plumbing, piping, equipment installation and fire protection systems.",
-  "Civil Works":
-    "Structural design, construction management, infrastructure development and building restoration.",
-  "Fire Safety Management":
-    "Hazard identification, detection and alarm, suppression, extinguishers, passive protection and life safety.",
-  "Audits & Inspection":
-    "Lifts, hoists, lifting tools, pressure vessels, dangerous machines and structural stability audits.",
+const EXTRA_SERVICE_DESCRIPTIONS: Record<string, string> = {
   "Safety Training & Consultancy":
     "Hands-on safety training, EHS systems, safety culture assessments and statutory compliance support.",
 };
@@ -59,72 +48,20 @@ export default async function IndustryDetailPage({
 
   return (
     <SiteShell>
-      <section className="w-full bg-[#FFF9F4] border-b border-[#EDE1D5] py-10 sm:py-14">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-4 flex flex-wrap items-center gap-1.5 text-[12.5px] font-medium text-[#7A736C]"
-          >
-            <Link href="/" className="hover:text-brand-orange transition-colors">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link
-              href="/industries"
-              className="hover:text-brand-orange transition-colors"
-            >
-              Industries
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#152849]">{industry.name}</span>
-          </nav>
-
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-orange mb-2.5">
-                Industries We Serve
-              </p>
-              <h1 className="max-w-[820px] text-[32px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849]">
-                {industry.name}
-              </h1>
-              <p className="mt-3 max-w-[680px] text-[15.5px] leading-[1.65] text-[#5B5550]">
-                {industry.short}
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <Link
-                  href="/contact"
-                  className="inline-flex h-11 items-center gap-1.5 rounded-full bg-brand-orange px-7 text-[14.5px] font-semibold text-white shadow-[0_6px_16px_rgba(252,101,3,0.25)] transition-all hover:bg-brand-orange-hover"
-                >
-                  <span>Discuss Your Requirement</span>
-                  <span aria-hidden="true">&rsaquo;</span>
-                </Link>
-                <Link
-                  href="/industries"
-                  className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[#D4C7BA] bg-white px-6 text-[14.5px] font-semibold text-[#152849] transition-colors hover:border-brand-orange hover:text-brand-orange"
-                >
-                  <span>All Industries</span>
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-[#E5D7C9] bg-white p-3 shadow-[0_14px_38px_rgba(21,40,73,0.08)]">
-                <div className="relative h-full w-full overflow-hidden rounded-[14px]">
-                  <Image
-                    src={industry.image}
-                    alt={industry.imageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 460px"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <DetailHero
+        breadcrumb={[
+          { label: "Home", href: "/" },
+          { label: "Industries", href: "/industries" },
+          { label: industry.name },
+        ]}
+        eyebrow="Industries We Serve"
+        title={industry.name}
+        description={industry.short}
+        image={industry.image}
+        imageAlt={industry.imageAlt}
+        secondaryLabel="All Industries"
+        secondaryHref="/industries"
+      />
 
       <section className="w-full bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -207,22 +144,12 @@ export default async function IndustryDetailPage({
                   </h3>
                   <p className="mt-2 text-[13.5px] leading-[1.6] text-[#5B5550]">
                     {option?.description ??
-                      SERVICE_DESCRIPTIONS[service] ??
+                      EXTRA_SERVICE_DESCRIPTIONS[service] ??
                       "Tailored solutions for your industry requirements."}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-1 text-[12.5px] font-semibold text-brand-orange">
                     Explore service
-                    <svg
-                      className="h-3 w-3 stroke-[2.4] transition-transform group-hover:translate-x-0.5"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m9 18 6-6-6-6" />
-                    </svg>
+                    <ChevronRightIcon className="h-3 w-3 stroke-[2.4] transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
               );

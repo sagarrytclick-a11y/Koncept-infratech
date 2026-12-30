@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { SiteShell } from "@/components/SiteShell";
+import { PageHero } from "@/components/PageHero";
+import { BLOG_POSTS } from "@/lib/blog-data";
 import { INDUSTRIES } from "@/lib/industries";
 import { SERVICES } from "@/lib/services";
-import { BLOG_POSTS } from "@/lib/blog-data";
 
 export const metadata: Metadata = {
   title: "Sitemap | Koncept Infratech",
@@ -35,67 +37,88 @@ const LEGAL_LINKS = [
   { label: "Disclaimer", href: "/disclaimer" },
 ] as const;
 
+function SitemapLink({
+  href,
+  children,
+  className = "text-[14px]",
+}: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`${className} leading-snug text-[#5B5550] transition-colors hover:text-brand-orange`}
+    >
+      {children}
+    </Link>
+  );
+}
+
+function SitemapCard({
+  title,
+  href,
+  className = "",
+  children,
+}: {
+  title: string;
+  href?: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={`rounded-[20px] border border-[#EDE1D5] p-6 ${className}`}
+    >
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="text-[19px] font-semibold text-[#152849]">{title}</h2>
+        {href && (
+          <Link
+            href={href}
+            className="text-[13px] font-semibold text-brand-orange hover:text-brand-orange-hover"
+          >
+            View all
+          </Link>
+        )}
+      </div>
+      {children}
+    </div>
+  );
+}
+
 export default function SitemapPage() {
   return (
     <SiteShell>
-      <section className="w-full bg-[#FFF9F4] border-b border-[#EDE1D5] py-10 sm:py-14">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-orange mb-2.5">
-            Sitemap
-          </p>
-          <h1 className="text-[32px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849]">
-            Everything on Koncept Infratech
-          </h1>
-          <p className="mt-3 max-w-[640px] text-[15.5px] leading-[1.65] text-[#5B5550]">
-            Quickly find the page, service, industry, or article you are looking
-            for.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Sitemap"
+        title="Everything on Koncept Infratech"
+        description="Quickly find the page, service, industry, or article you are looking for."
+      />
 
       <section className="w-full bg-white py-10 sm:py-12">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {/* Company */}
-          <div className="rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6">
-            <h2 className="text-[19px] font-semibold text-[#152849]">
-              Company
-            </h2>
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-5 px-5 sm:px-8 md:grid-cols-2 lg:grid-cols-3">
+          <SitemapCard title="Company" className="bg-[#FFF9F4]">
             <ul className="mt-4 space-y-2.5">
               {COMPANY_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[14px] text-[#5B5550] hover:text-brand-orange transition-colors"
-                  >
-                    {link.label}
-                  </Link>
+                  <SitemapLink href={link.href}>{link.label}</SitemapLink>
                 </li>
               ))}
             </ul>
-          </div>
+          </SitemapCard>
 
-          {/* Services */}
-          <div className="rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6">
-            <div className="flex items-center justify-between gap-4">
-              <h2 className="text-[19px] font-semibold text-[#152849]">
-                Services &amp; Solutions
-              </h2>
-              <Link
-                href="/services"
-                className="text-[13px] font-semibold text-brand-orange hover:text-brand-orange-hover"
-              >
-                View all
-              </Link>
-            </div>
+          <SitemapCard
+            title="Services & Solutions"
+            href="/services"
+            className="bg-[#FFF9F4]"
+          >
             <ul className="mt-4 space-y-2.5">
               {SERVICES.map((service) => (
                 <li key={service.slug}>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="text-[14px] text-[#5B5550] hover:text-brand-orange transition-colors"
-                  >
+                  <SitemapLink href={`/services/${service.slug}`}>
                     {service.label}
-                  </Link>
+                  </SitemapLink>
                 </li>
               ))}
             </ul>
@@ -103,32 +126,20 @@ export default function SitemapPage() {
               <ul className="space-y-2.5">
                 {SERVICE_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-[13.5px] text-[#5B5550] hover:text-brand-orange transition-colors"
-                    >
+                    <SitemapLink href={link.href} className="text-[13.5px]">
                       {link.label}
-                    </Link>
+                    </SitemapLink>
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
+          </SitemapCard>
 
-          {/* Legal */}
-          <div className="rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6">
-            <h2 className="text-[19px] font-semibold text-[#152849]">
-              Legal &amp; Information
-            </h2>
+          <SitemapCard title="Legal & Information" className="bg-[#FFF9F4]">
             <ul className="mt-4 space-y-2.5">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-[14px] text-[#5B5550] hover:text-brand-orange transition-colors"
-                  >
-                    {link.label}
-                  </Link>
+                  <SitemapLink href={link.href}>{link.label}</SitemapLink>
                 </li>
               ))}
               <li>
@@ -140,61 +151,41 @@ export default function SitemapPage() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </SitemapCard>
 
-          {/* Industries */}
-          <div className="rounded-[20px] border border-[#EDE1D5] bg-white p-6 md:col-span-2">
-            <div className="flex items-center justify-between gap-4">
-              <h2 className="text-[19px] font-semibold text-[#152849]">
-                Industries We Serve
-              </h2>
-              <Link
-                href="/industries"
-                className="text-[13px] font-semibold text-brand-orange hover:text-brand-orange-hover"
-              >
-                View all
-              </Link>
-            </div>
-            <ul className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2.5">
+          <SitemapCard
+            title="Industries We Serve"
+            href="/industries"
+            className="bg-white md:col-span-2"
+          >
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-3">
               {INDUSTRIES.map((industry) => (
                 <li key={industry.slug}>
-                  <Link
+                  <SitemapLink
                     href={`/industries/${industry.slug}`}
-                    className="text-[13.5px] text-[#5B5550] hover:text-brand-orange transition-colors"
+                    className="text-[13.5px]"
                   >
                     {industry.name}
-                  </Link>
+                  </SitemapLink>
                 </li>
               ))}
             </ul>
-          </div>
+          </SitemapCard>
 
-          {/* Insights */}
-          <div className="rounded-[20px] border border-[#EDE1D5] bg-white p-6">
-            <div className="flex items-center justify-between gap-4">
-              <h2 className="text-[19px] font-semibold text-[#152849]">
-                Insights
-              </h2>
-              <Link
-                href="/blog"
-                className="text-[13px] font-semibold text-brand-orange hover:text-brand-orange-hover"
-              >
-                View all
-              </Link>
-            </div>
+          <SitemapCard title="Insights" href="/blog" className="bg-white">
             <ul className="mt-4 space-y-2.5">
               {BLOG_POSTS.map((post) => (
                 <li key={post.slug}>
-                  <Link
+                  <SitemapLink
                     href={`/blog/${post.slug}`}
-                    className="text-[13.5px] leading-snug text-[#5B5550] hover:text-brand-orange transition-colors"
+                    className="text-[13.5px]"
                   >
                     {post.title}
-                  </Link>
+                  </SitemapLink>
                 </li>
               ))}
             </ul>
-          </div>
+          </SitemapCard>
         </div>
       </section>
     </SiteShell>

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
+import { CtaBanner } from "@/components/CtaBanner";
+import { PageHero } from "@/components/PageHero";
+import { ChevronRightIcon } from "@/components/icons";
 import { INDUSTRIES } from "@/lib/industries";
 
 export const metadata: Metadata = {
@@ -13,22 +16,11 @@ export const metadata: Metadata = {
 export default function IndustriesPage() {
   return (
     <SiteShell>
-      <section className="w-full bg-[#FFF9F4] border-b border-[#EDE1D5] py-10 sm:py-14">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-orange mb-2.5">
-            Industries We Serve
-          </p>
-          <h1 className="max-w-[820px] text-[32px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849]">
-            Safety &amp; Infrastructure Solutions for Every Industry
-          </h1>
-          <p className="mt-3 max-w-[680px] text-[15.5px] leading-[1.65] text-[#5B5550]">
-            We work with asset-intensive industries across India, delivering
-            safety program management, audits, fire safety, electrical,
-            mechanical, and civil works tailored to sector-specific risks and
-            operating requirements.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Industries We Serve"
+        title="Safety & Infrastructure Solutions for Every Industry"
+        description="We work with asset-intensive industries across India, delivering safety program management, audits, fire safety, electrical, mechanical, and civil works tailored to sector-specific risks and operating requirements."
+      />
 
       <section className="w-full bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
@@ -70,17 +62,7 @@ export default function IndustriesPage() {
                   ))}
                   <span className="ml-auto inline-flex items-center gap-1 text-[13px] font-semibold text-brand-orange">
                     Learn more
-                    <svg
-                      className="h-3.5 w-3.5 stroke-[2.4] transition-transform group-hover:translate-x-0.5"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m9 18 6-6-6-6" />
-                    </svg>
+                    <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.4] transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </div>
               </Link>
@@ -89,28 +71,11 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <section className="w-full bg-white pb-10 sm:pb-14">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <div className="rounded-[24px] bg-[#152849] px-7 py-10 sm:px-12 sm:py-12 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div>
-              <h2 className="text-[24px] sm:text-[30px] font-semibold leading-tight">
-                Don&apos;t see your industry listed?
-              </h2>
-              <p className="mt-2 text-[15px] text-white/75">
-                Tell us about your facility and compliance needs — we will
-                tailor a scope for your operations.
-              </p>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-brand-orange px-7 text-[14.5px] font-semibold text-white hover:bg-brand-orange-hover transition-colors"
-            >
-              <span>Talk to Our Team</span>
-              <span aria-hidden="true">&rsaquo;</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CtaBanner
+        heading="Don't see your industry listed?"
+        description="Tell us about your facility and compliance needs — we will tailor a scope for your operations."
+        actionLabel="Talk to Our Team"
+      />
     </SiteShell>
   );
 }

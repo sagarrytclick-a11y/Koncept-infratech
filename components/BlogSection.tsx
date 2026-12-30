@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BLOG_POSTS } from "@/lib/blog-data";
+import { ChevronRightIcon } from "@/components/icons";
 
 export function BlogSection() {
   const featured = BLOG_POSTS.slice(0, 3);
@@ -32,17 +33,7 @@ export function BlogSection() {
             className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#E5B89B] bg-white px-5 py-2 text-[14px] font-semibold text-brand-orange transition-all hover:border-brand-orange hover:bg-brand-orange hover:text-white whitespace-nowrap shrink-0"
           >
             <span>View All</span>
-            <svg
-              className="h-3.5 w-3.5 stroke-[2.4]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
+            <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.4]" />
           </Link>
         </div>
 
@@ -82,17 +73,7 @@ export function BlogSection() {
 
                 <span className="mt-4 inline-flex items-center gap-1 text-[13.5px] font-semibold text-brand-orange">
                   <span>Read Article</span>
-                  <svg
-                    className="h-3.5 w-3.5 stroke-[2.4] transition-transform duration-200 group-hover:translate-x-0.5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
+                  <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.4] transition-transform duration-200 group-hover:translate-x-0.5" />
                 </span>
               </div>
             </Link>
@@ -105,17 +86,7 @@ export function BlogSection() {
             className="inline-flex items-center gap-1.5 rounded-full border border-[#E5B89B] bg-white px-6 py-2 text-[14px] font-semibold text-brand-orange hover:border-brand-orange hover:bg-brand-orange hover:text-white"
           >
             <span>View All Blogs</span>
-            <svg
-              className="h-3.5 w-3.5 stroke-[2.4]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
+            <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.4]" />
           </Link>
         </div>
       </div>

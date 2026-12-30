@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronRightIcon } from "@/components/icons";
 
 const ALL_FAQS = [
   {
@@ -92,19 +93,11 @@ export function FaqSection() {
             className="inline-flex items-center gap-1.5 rounded-full border border-[#E5B89B] bg-white px-7 py-2.5 text-[14px] font-semibold text-brand-orange transition-all hover:border-brand-orange hover:bg-brand-orange hover:text-white active:scale-[0.98] cursor-pointer"
           >
             <span>{showAll ? "Show Less" : "Load More"}</span>
-            <svg
+            <ChevronRightIcon
               className={`h-3.5 w-3.5 stroke-[2.4] transition-transform ${
                 showAll ? "-rotate-90" : ""
               }`}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
+            />
           </button>
         </div>
       </div>

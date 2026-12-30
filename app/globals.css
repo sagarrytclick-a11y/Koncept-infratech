@@ -91,33 +91,13 @@ body {
   }
 }
 
-/* Animated underline for inline links (hover effect). */
-.link-underline {
-  position: relative;
-}
-
-.link-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  background: var(--brand-orange);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-
-.link-underline:hover::after {
-  transform: scaleX(1);
-}
-
-/* Animated underline for header navigation links (hover effect). */
+/* Animated underline for inline links and nav links (hover effect). */
+.link-underline,
 .nav-link {
   position: relative;
 }
 
+.link-underline::after,
 .nav-link::after {
   content: "";
   position: absolute;
@@ -131,6 +111,7 @@ body {
   transition: transform 0.3s ease;
 }
 
+.link-underline:hover::after,
 .nav-link:hover::after {
   transform: scaleX(1);
 }

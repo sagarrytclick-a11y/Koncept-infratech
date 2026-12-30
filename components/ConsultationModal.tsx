@@ -3,7 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  CloseIcon,
+} from "@/components/icons";
 import { FORM_SERVICES } from "@/lib/services";
+import { useInquiryForm } from "@/lib/use-inquiry-form";
 
 interface ConsultationModalProps {
   open: boolean;
@@ -20,9 +27,7 @@ export function ConsultationModal({
 }: ConsultationModalProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const { submitting, error, submitted, submit, reset } = useInquiryForm();
 
   useEffect(() => {
     if (!open) return;
@@ -42,36 +47,16 @@ export function ConsultationModal({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          phone: `+91 ${phone}`,
-          projectType,
-          source: "Get in Touch Modal",
-        }),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) {
-        setError(data.error ?? "Failed to send request. Please try again.");
-        return;
-      }
-      setSubmitted(true);
-    } catch {
-      setError("Network error. Please try again or call us directly.");
-    } finally {
-      setSubmitting(false);
-    }
+    await submit({
+      name,
+      phone: `+91 ${phone}`,
+      projectType,
+      source: "Get in Touch Modal",
+    });
   };
 
   const handleResetAndClose = () => {
-    setSubmitted(false);
-    setError(null);
-    setSubmitting(false);
+    reset();
     setName("");
     setPhone("");
     onClose();
@@ -112,34 +97,13 @@ export function ConsultationModal({
             aria-label="Close modal"
             className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full text-[#2A2520] transition-colors hover:bg-neutral-100 hover:text-brand-orange cursor-pointer"
           >
-            <svg
-              className="h-5 w-5 stroke-[1.8]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
+            <CloseIcon className="h-5 w-5 stroke-[1.8]" />
           </button>
 
           {submitted ? (
             <div className="rounded-2xl bg-[#FFF5EE] p-6 text-center">
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-orange text-white">
-                <svg
-                  className="h-6 w-6"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
+                <CheckIcon className="h-6 w-6" />
               </div>
               <h3 className="text-xl font-semibold text-[#152849]">
                 Request Received!
@@ -222,18 +186,7 @@ export function ConsultationModal({
                       </option>
                     ))}
                   </select>
-                  <svg
-                    className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B5550]"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
+                  <ChevronDownIcon className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B5550]" />
                 </div>
 
                 {error && (
@@ -252,17 +205,7 @@ export function ConsultationModal({
                       {submitting ? "Sending..." : "Let's Get Started"}
                     </span>
                     {!submitting && (
-                      <svg
-                        className="h-3.5 w-3.5 stroke-[2.5]"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m9 18 6-6-6-6" />
-                      </svg>
+                      <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.5]" />
                     )}
                   </button>
                 </div>

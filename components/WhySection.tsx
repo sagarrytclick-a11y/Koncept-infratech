@@ -1,4 +1,5 @@
 "use client";
+import { ChevronRightIcon } from "@/components/icons";
 
 interface WhySectionProps {
   onOpenInquiry: (projectType?: string) => void;
@@ -105,17 +106,7 @@ export function WhySection({ onOpenInquiry }: WhySectionProps) {
             className="inline-flex items-center gap-1.5 rounded-full bg-brand-orange px-7 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_6px_18px_rgba(252,101,3,0.28)] transition-all hover:bg-brand-orange-hover active:scale-[0.98] cursor-pointer"
           >
             <span>Discuss Your Requirement</span>
-            <svg
-              className="h-3.5 w-3.5 stroke-[2.4]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
+            <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.4]" />
           </button>
         </div>
       </div>

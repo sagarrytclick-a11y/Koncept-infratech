@@ -9,6 +9,26 @@ export const CONTACT_CONFIG = {
     "konceptinfratechindia@gmail.com",
 } as const;
 
+export const OFFICES = [
+  {
+    title: "Registered Office",
+    address:
+      "Pandey Niwas, Near Bablu Petroleum, Banjari, Gopalganj, Bihar – 841428",
+  },
+  {
+    title: "Branch Office — Kolkata",
+    address:
+      "14th Floor, 22 Module, Bengal Eco, Intelligent Park, Sector V, Salt Lake, Kolkata – 700091",
+  },
+  {
+    title: "Branch Office — Noida",
+    address:
+      "Wave One, Office No. 20 & 21, Silver Wing, 24th Floor, Sector 18, Noida – 201301",
+  },
+] as const;
+
+export const REGISTERED_OFFICE = OFFICES[0].address;
+
 export function getWhatsAppUrl(message?: string) {
   const defaultMsg =
     "Hello Koncept Infratech, I would like to discuss a safety, electrical, mechanical or civil works requirement.";

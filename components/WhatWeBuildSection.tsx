@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ChevronRightIcon } from "@/components/icons";
 
 interface WhatWeBuildSectionProps {
   onOpenInquiry: (projectType?: string) => void;
@@ -131,17 +132,7 @@ export function WhatWeBuildSection({ onOpenInquiry }: WhatWeBuildSectionProps) {
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#E5B89B] bg-white px-5 py-2 text-[14px] font-semibold text-brand-orange transition-all duration-200 hover:border-brand-orange hover:bg-brand-orange hover:text-white active:scale-[0.98] cursor-pointer"
                 >
                   <span>Discuss Requirement</span>
-                  <svg
-                    className="h-3.5 w-3.5 stroke-[2.4]"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
+                  <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.4]" />
                 </button>
                 <Link
                   href={`/services/${card.slug}`}

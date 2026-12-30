@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { SiteShell } from "@/components/SiteShell";
+import { PageHero } from "@/components/PageHero";
 import { BLOG_POSTS } from "@/lib/blog-data";
 
 const CATEGORIES = ["All", "Safety", "Fire Safety", "Electrical", "Civil Works"] as const;
@@ -18,41 +19,31 @@ export function BlogListClient() {
 
   return (
     <SiteShell>
-      <section className="w-full bg-[#FFF9F4] border-b border-[#EDE1D5] py-10 sm:py-14">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-orange mb-2.5">
-            Koncept Infratech Blog
-          </p>
-          <h1 className="text-[32px] sm:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849]">
-            Safety &amp; Infrastructure Insights
-          </h1>
-          <p className="mt-3 max-w-[620px] text-[15.5px] leading-[1.65] text-[#5B5550]">
-            Practical articles on industrial safety, fire safety management,
-            electrical systems, and civil infrastructure development.
-          </p>
-
-          {/* Category Filters */}
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            {CATEGORIES.map((category) => {
-              const active = selected === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setSelected(category)}
-                  className={`rounded-full px-5 py-2 text-[13.5px] font-semibold transition-colors cursor-pointer ${
-                    active
-                      ? "bg-brand-orange text-white shadow-sm"
-                      : "border border-[#E2D6CB] bg-white text-[#152849] hover:border-brand-orange hover:text-brand-orange"
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
+      <PageHero
+        eyebrow="Koncept Infratech Blog"
+        title="Safety & Infrastructure Insights"
+        description="Practical articles on industrial safety, fire safety management, electrical systems, and civil infrastructure development."
+      >
+        <div className="mt-6 flex flex-wrap gap-2.5">
+          {CATEGORIES.map((category) => {
+            const active = selected === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelected(category)}
+                className={`cursor-pointer rounded-full px-5 py-2 text-[13.5px] font-semibold transition-colors ${
+                  active
+                    ? "bg-brand-orange text-white shadow-sm"
+                    : "border border-[#E2D6CB] bg-white text-[#152849] hover:border-brand-orange hover:text-brand-orange"
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
         </div>
-      </section>
+      </PageHero>
 
       <section className="w-full bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { INDUSTRIES } from "@/lib/industries";
+import { ChevronRightIcon } from "@/components/icons";
 
 export function IndustriesSection() {
   return (
@@ -31,17 +32,7 @@ export function IndustriesSection() {
             className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#E5B89B] bg-white px-5 py-2 text-[14px] font-semibold text-brand-orange transition-all hover:border-brand-orange hover:bg-brand-orange hover:text-white sm:self-auto"
           >
             <span>Explore All Industries</span>
-            <svg
-              className="h-3.5 w-3.5 stroke-[2.4]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m9 18 6-6-6-6" />
-            </svg>
+            <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.4]" />
           </Link>
         </div>
 
@@ -66,17 +57,7 @@ export function IndustriesSection() {
                 <span className="text-[13.5px] sm:text-[14.5px] font-semibold tracking-[-0.01em] text-[#152849] group-hover:text-brand-orange transition-colors">
                   {industry.name}
                 </span>
-                <svg
-                  className="h-4 w-4 shrink-0 stroke-[2] text-[#B9ADA1] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-brand-orange"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
+                <ChevronRightIcon className="h-4 w-4 shrink-0 stroke-[2] text-[#B9ADA1] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-brand-orange" />
               </div>
             </Link>
           ))}

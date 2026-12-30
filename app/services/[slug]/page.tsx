@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/SiteShell";
+import { DetailHero } from "@/components/DetailHero";
+import { ChevronRightIcon } from "@/components/icons";
 import { SERVICES, getService } from "@/lib/services";
 
 export function generateStaticParams() {
@@ -41,71 +42,20 @@ export default async function ServiceDetailPage({
 
   return (
     <SiteShell>
-      <section className="w-full border-b border-[#EDE1D5] bg-[#FFF9F4] py-10 sm:py-14">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-4 flex flex-wrap items-center gap-1.5 text-[12.5px] font-medium text-[#7A736C]"
-          >
-            <Link href="/" className="transition-colors hover:text-brand-orange">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link
-              href="/services"
-              className="transition-colors hover:text-brand-orange"
-            >
-              Services
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#152849]">{service.label}</span>
-          </nav>
-
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <p className="mb-2.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-orange">
-                Our Services
-              </p>
-              <h1 className="text-[32px] leading-[1.15] tracking-[-0.025em] text-[#152849] sm:text-[42px] font-semibold">
-                {service.label}
-              </h1>
-              <p className="mt-4 text-[15.5px] leading-[1.7] text-[#5B5550]">
-                {service.intro}
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <Link
-                  href="/contact"
-                  className="inline-flex h-11 items-center gap-1.5 rounded-full bg-brand-orange px-7 text-[14.5px] font-semibold text-white shadow-[0_6px_16px_rgba(252,101,3,0.25)] transition-all hover:bg-brand-orange-hover"
-                >
-                  <span>Discuss Your Requirement</span>
-                  <span aria-hidden="true">&rsaquo;</span>
-                </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[#D4C7BA] bg-white px-6 text-[14.5px] font-semibold text-[#152849] transition-colors hover:border-brand-orange hover:text-brand-orange"
-                >
-                  <span>All Services</span>
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-[#E5D7C9] bg-white p-3 shadow-[0_14px_38px_rgba(21,40,73,0.08)]">
-                <div className="relative h-full w-full overflow-hidden rounded-[14px]">
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 460px"
-                    className="object-cover object-center"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <DetailHero
+        breadcrumb={[
+          { label: "Home", href: "/" },
+          { label: "Services", href: "/services" },
+          { label: service.label },
+        ]}
+        eyebrow="Our Services"
+        title={service.label}
+        description={service.intro}
+        image={service.image}
+        imageAlt={service.imageAlt}
+        secondaryLabel="All Services"
+        secondaryHref="/services"
+      />
 
       <section className="w-full bg-white py-10 sm:py-12">
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
@@ -214,17 +164,7 @@ export default async function ServiceDetailPage({
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1 text-[12.5px] font-semibold text-brand-orange">
                   View service
-                  <svg
-                    className="h-3 w-3 stroke-[2.4] transition-transform group-hover:translate-x-0.5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
+                  <ChevronRightIcon className="h-3 w-3 stroke-[2.4] transition-transform group-hover:translate-x-0.5" />
                 </span>
               </Link>
             ))}

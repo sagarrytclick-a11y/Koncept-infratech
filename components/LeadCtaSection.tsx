@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import { ChevronRightIcon } from "@/components/icons";
 import { FORM_SERVICES } from "@/lib/services";
+import { useInquiryForm } from "@/lib/use-inquiry-form";
 
 const CTA_STATS = [
   { value: "4", label: "Core Service Verticals" },
@@ -14,36 +16,22 @@ export function LeadCtaSection() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [service, setService] = useState<string>("Safety Solutions");
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const { submitting, error, submitted, submit, reset } = useInquiryForm();
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          phone: `+91 ${phone}`,
-          projectType: service,
-          source: "Home Page Inline CTA",
-        }),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) {
-        setError(data.error ?? "Failed to send inquiry. Please try again.");
-        return;
-      }
-      setSubmitted(true);
-    } catch {
-      setError("Network error. Please try again or call us directly.");
-    } finally {
-      setSubmitting(false);
-    }
+    await submit({
+      name,
+      phone: `+91 ${phone}`,
+      projectType: service,
+      source: "Home Page Inline CTA",
+    });
+  };
+
+  const handleReset = () => {
+    reset();
+    setName("");
+    setPhone("");
   };
 
   return (
@@ -115,12 +103,7 @@ export function LeadCtaSection() {
                     </p>
                     <button
                       type="button"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setError(null);
-                        setName("");
-                        setPhone("");
-                      }}
+                      onClick={handleReset}
                       className="mt-4 text-xs font-semibold text-brand-orange link-underline cursor-pointer"
                     >
                       Submit another inquiry
@@ -180,17 +163,7 @@ export function LeadCtaSection() {
                     >
                       <span>{submitting ? "Sending..." : "Get in Touch"}</span>
                       {!submitting && (
-                        <svg
-                          className="h-3.5 w-3.5 stroke-[2.4]"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="m9 18 6-6-6-6" />
-                        </svg>
+                        <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.4]" />
                       )}
                     </button>
 
