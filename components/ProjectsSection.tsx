@@ -123,7 +123,7 @@ export function ProjectsSection({ onOpenInquiry }: ProjectsSectionProps) {
               key={item.id}
               data-reveal
               onClick={() => onOpenInquiry("Fire Safety Management")}
-              className="group relative snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%-48px)/3)] min-h-[280px] sm:min-h-[300px] overflow-hidden rounded-[20px] bg-gradient-to-br from-[#152849] via-[#1b3a66] to-[#0d1b33] p-6 sm:p-7 text-white cursor-pointer transition-transform duration-300 hover:-translate-y-1"
+              className="group relative snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%-48px)/3)] min-h-[280px] sm:min-h-[300px] overflow-hidden rounded-[20px] bg-gradient-to-br from-[#152849] via-[#1b3a66] to-[#0d1b33] p-6 sm:p-7 text-white cursor-pointer"
             >
               <span className="text-[12px] font-bold tracking-[0.16em] text-brand-gold">
                 FIRE SAFETY · {item.id}
