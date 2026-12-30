@@ -20,8 +20,7 @@ export const SERVICES: readonly ServiceDetail[] = [
     slug: "safety-solutions",
     label: "Safety Solutions",
     description: "Safety consulting, training, audits & equipment",
-    image:
-      "https://i.pinimg.com/1200x/f1/54/2b/f1542b651427c02bbf031658a2c3cc46.jpg",
+    image: "https://i.pinimg.com/1200x/fe/08/7c/fe087ca45c56f3e5cad49687ef84d910.jpg",
     imageAlt: "Industrial safety and infrastructure project",
     intro:
       "Scientific and technical safety consulting that helps factories, mines, and infrastructure projects build stronger safety systems and a lasting safety culture.",
@@ -69,8 +68,7 @@ export const SERVICES: readonly ServiceDetail[] = [
     slug: "electrical-works",
     label: "Electrical Works",
     description: "Design, installation & power distribution",
-    image:
-      "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    image: "https://i.pinimg.com/736x/e7/b7/f2/e7b7f29327d97faf1b6693b20e5ebd91.jpg",
     imageAlt: "Electrical and infrastructure engineering project",
     intro:
       "Electrical design, installation, and maintenance for industrial and infrastructure facilities — engineered for safety, uptime, and long-term efficiency.",
@@ -103,8 +101,7 @@ export const SERVICES: readonly ServiceDetail[] = [
     slug: "mechanical-services",
     label: "Mechanical Services",
     description: "HVAC, plumbing, piping & fire protection",
-    image:
-      "https://i.pinimg.com/1200x/39/df/a4/39dfa41d3563f27fa056f90f67fcf693.jpg",
+    image: "https://i.pinimg.com/1200x/9c/56/b8/9c56b82e7ca977d6ebee69c37d82d7b9.jpg",
     imageAlt: "Mechanical and public infrastructure project",
     intro:
       "Integrated mechanical systems for industrial, commercial, and infrastructure facilities — designed, installed, and maintained for dependable performance.",
@@ -137,8 +134,7 @@ export const SERVICES: readonly ServiceDetail[] = [
     slug: "civil-works",
     label: "Civil Works",
     description: "Structures, roads, hydro & infrastructure",
-    image:
-      "https://i.pinimg.com/1200x/ad/94/47/ad944700a64af775ef3fa4f84a3c3fd4.jpg",
+    image: "https://i.pinimg.com/1200x/66/4c/e5/664ce5cb1b31bc86ac60b73b542238ac.jpg",
     imageAlt: "Commercial and civil infrastructure project",
     intro:
       "Structural design, construction management, and infrastructure development — delivered with disciplined engineering and quality control.",
@@ -176,7 +172,7 @@ export const SERVICES: readonly ServiceDetail[] = [
     slug: "fire-safety-management",
     label: "Fire Safety Management",
     description: "Detection, suppression & emergency planning",
-    image: "/hero-poster.jpg",
+    image: "https://i.pinimg.com/1200x/cc/70/c8/cc70c854246ab3dceb04ff9e9bc11052.jpg",
     imageAlt: "Infrastructure project under construction",
     intro:
       "End-to-end fire safety coverage — from hazard identification and system design to emergency preparedness and life safety.",
@@ -229,7 +225,7 @@ export const SERVICES: readonly ServiceDetail[] = [
     slug: "audits-inspection",
     label: "Audits & Inspection",
     description: "Lifting tools, pressure vessels & structural audits",
-    image: "/project-office.jpg",
+    image: "https://i.pinimg.com/736x/bc/3f/ed/bc3fed3761e3fd839d811d84777b44d3.jpg",
     imageAlt: "Infrastructure construction site audit",
     intro:
       "Independent inspection and audit services that verify the safety of critical equipment, lifting arrangements, and structures.",
