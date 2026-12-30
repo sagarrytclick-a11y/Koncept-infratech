@@ -35,6 +35,17 @@ export function Header({ onOpenInquiry }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
 
   const navRef = useRef<HTMLDivElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openMenuOnHover = (menu: MenuKey) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpenMenu(menu);
+  };
+
+  const closeMenuOnHover = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 140);
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 8);
@@ -55,6 +66,7 @@ export function Header({ onOpenInquiry }: HeaderProps) {
     document.addEventListener("mousedown", handleClickOutside);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
       window.removeEventListener("scroll", handleScroll);
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
@@ -127,7 +139,11 @@ export function Header({ onOpenInquiry }: HeaderProps) {
             className="hidden lg:flex items-center gap-1 xl:gap-2"
           >
             {/* About Dropdown */}
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => openMenuOnHover("about")}
+              onMouseLeave={closeMenuOnHover}
+            >
               <button
                 type="button"
                 onClick={() => toggleMenu("about")}
@@ -178,7 +194,11 @@ export function Header({ onOpenInquiry }: HeaderProps) {
             </div>
 
             {/* Services Dropdown */}
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => openMenuOnHover("services")}
+              onMouseLeave={closeMenuOnHover}
+            >
               <button
                 type="button"
                 onClick={() => toggleMenu("services")}
@@ -202,14 +222,11 @@ export function Header({ onOpenInquiry }: HeaderProps) {
                   className="animate-fade-in absolute left-0 top-full mt-2 w-80 rounded-2xl border border-neutral-100 bg-white p-2 shadow-[0_14px_40px_rgba(21,40,73,0.12)]"
                 >
                   {SERVICE_OPTIONS.map((service) => (
-                    <button
+                    <Link
                       key={service.label}
-                      type="button"
+                      href={`/services/${service.slug}`}
                       role="menuitem"
-                      onClick={() => {
-                        setOpenMenu(null);
-                        onOpenInquiry(service.label);
-                      }}
+                      onClick={() => setOpenMenu(null)}
                       className="group flex w-full flex-col rounded-xl px-3.5 py-2.5 text-left transition-colors hover:bg-brand-orange cursor-pointer"
                     >
                       <span className="text-sm font-semibold text-[#152849] group-hover:text-white">
@@ -218,14 +235,29 @@ export function Header({ onOpenInquiry }: HeaderProps) {
                       <span className="mt-0.5 text-xs text-neutral-500 group-hover:text-white/85">
                         {service.description}
                       </span>
-                    </button>
+                    </Link>
                   ))}
+                  <div className="mt-1 border-t border-neutral-100 pt-1">
+                    <Link
+                      href="/services"
+                      role="menuitem"
+                      onClick={() => setOpenMenu(null)}
+                      className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-brand-orange transition-colors hover:bg-brand-orange hover:text-white"
+                    >
+                      <span>View All Services</span>
+                      <ChevronRightIcon className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>
 
             {/* Industries Dropdown */}
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => openMenuOnHover("industries")}
+              onMouseLeave={closeMenuOnHover}
+            >
               <button
                 type="button"
                 onClick={() => toggleMenu("industries")}
@@ -376,18 +408,22 @@ export function Header({ onOpenInquiry }: HeaderProps) {
                 Services
               </p>
               {SERVICE_OPTIONS.map((service) => (
-                <button
+                <Link
                   key={service.label}
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenInquiry(service.label);
-                  }}
+                  href={`/services/${service.slug}`}
+                  onClick={() => setMobileOpen(false)}
                   className="rounded-lg px-2 py-2 text-left text-[15px] font-medium text-[#152849] hover:bg-[#FFF5EE]"
                 >
                   {service.label}
-                </button>
+                </Link>
               ))}
+              <Link
+                href="/services"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-2 py-2 text-[15px] font-semibold text-brand-orange hover:bg-[#FFF5EE]"
+              >
+                View All Services
+              </Link>
 
               <div className="my-2 border-t border-neutral-100" />
 

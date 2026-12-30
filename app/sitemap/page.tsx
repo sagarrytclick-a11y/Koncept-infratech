@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
 import { INDUSTRIES } from "@/lib/industries";
+import { SERVICES } from "@/lib/services";
 import { BLOG_POSTS } from "@/lib/blog-data";
 
 export const metadata: Metadata = {
@@ -75,21 +76,43 @@ export default function SitemapPage() {
 
           {/* Services */}
           <div className="rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6">
-            <h2 className="text-[19px] font-semibold text-[#152849]">
-              Services &amp; Solutions
-            </h2>
+            <div className="flex items-center justify-between gap-4">
+              <h2 className="text-[19px] font-semibold text-[#152849]">
+                Services &amp; Solutions
+              </h2>
+              <Link
+                href="/services"
+                className="text-[13px] font-semibold text-brand-orange hover:text-brand-orange-hover"
+              >
+                View all
+              </Link>
+            </div>
             <ul className="mt-4 space-y-2.5">
-              {SERVICE_LINKS.map((link) => (
-                <li key={link.href}>
+              {SERVICES.map((service) => (
+                <li key={service.slug}>
                   <Link
-                    href={link.href}
+                    href={`/services/${service.slug}`}
                     className="text-[14px] text-[#5B5550] hover:text-brand-orange transition-colors"
                   >
-                    {link.label}
+                    {service.label}
                   </Link>
                 </li>
               ))}
             </ul>
+            <div className="mt-4 border-t border-[#E7DCD2] pt-4">
+              <ul className="space-y-2.5">
+                {SERVICE_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-[13.5px] text-[#5B5550] hover:text-brand-orange transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Legal */}

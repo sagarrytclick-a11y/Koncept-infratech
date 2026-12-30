@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
 import { INDUSTRIES } from "@/lib/industries";
@@ -36,18 +37,29 @@ export default function IndustriesPage() {
               <Link
                 key={industry.slug}
                 href={`/industries/${industry.slug}`}
-                className="group flex flex-col justify-between rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E2BFA2] hover:shadow-[0_14px_36px_rgba(21,40,73,0.07)]"
+                className="group flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E2BFA2] hover:shadow-[0_14px_36px_rgba(21,40,73,0.07)]"
               >
                 <div>
-                  <h2 className="text-[19px] sm:text-[20px] font-semibold leading-tight text-[#152849] group-hover:text-brand-orange transition-colors">
-                    {industry.name}
-                  </h2>
-                  <p className="mt-2.5 text-[14px] leading-[1.6] text-[#5B5550]">
-                    {industry.short}
-                  </p>
+                  <div className="relative h-[170px] w-full overflow-hidden bg-[#EFE6DC]">
+                    <Image
+                      src={industry.image}
+                      alt={industry.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="p-6 pb-0">
+                    <h2 className="text-[19px] sm:text-[20px] font-semibold leading-tight text-[#152849] group-hover:text-brand-orange transition-colors">
+                      {industry.name}
+                    </h2>
+                    <p className="mt-2.5 text-[14px] leading-[1.6] text-[#5B5550]">
+                      {industry.short}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2">
+                <div className="mt-5 flex flex-wrap items-center gap-2 px-6 pb-6">
                   {industry.services.slice(0, 2).map((service) => (
                     <span
                       key={service}

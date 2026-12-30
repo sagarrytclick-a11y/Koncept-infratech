@@ -5,10 +5,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { CONTACT_CONFIG } from "@/lib/contact-config";
 
-interface FooterProps {
-  onOpenInquiry: (projectType?: string) => void;
-}
-
 const FOOTER_COLUMNS = [
   {
     title: "COMPANY",
@@ -22,17 +18,18 @@ const FOOTER_COLUMNS = [
   {
     title: "SERVICES",
     links: [
-      { label: "Safety Solutions", projectType: "Safety Solutions" },
-      { label: "Electrical Works", projectType: "Electrical Works" },
-      { label: "Mechanical Services", projectType: "Mechanical Services" },
-      { label: "Civil Works", projectType: "Civil Works" },
+      { label: "Safety Solutions", href: "/services/safety-solutions" },
+      { label: "Electrical Works", href: "/services/electrical-works" },
+      { label: "Mechanical Services", href: "/services/mechanical-services" },
+      { label: "Civil Works", href: "/services/civil-works" },
+      { label: "All Services", href: "/services" },
     ],
   },
   {
     title: "SOLUTIONS",
     links: [
-      { label: "Fire Safety Management", href: "/#fire-safety" },
-      { label: "Audits & Inspection", href: "/#audits" },
+      { label: "Fire Safety Management", href: "/services/fire-safety-management" },
+      { label: "Audits & Inspection", href: "/services/audits-inspection" },
       { label: "Industries We Serve", href: "/industries" },
       { label: "FAQs", href: "/#faq" },
     ],
@@ -47,7 +44,7 @@ const FOOTER_COLUMNS = [
   },
 ] as const;
 
-export function Footer({ onOpenInquiry }: FooterProps) {
+export function Footer() {
   const [summaryOpen, setSummaryOpen] = useState(false);
 
   return (
@@ -138,22 +135,12 @@ export function Footer({ onOpenInquiry }: FooterProps) {
               <ul className="space-y-2.5">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    {"href" in link ? (
-                      <Link
-                        href={link.href}
-                        className="text-[13.5px] text-white/65 hover:text-white transition-colors"
-                      >
-                        {link.label}
-                      </Link>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => onOpenInquiry(link.projectType)}
-                        className="text-left text-[13.5px] text-white/65 hover:text-white transition-colors cursor-pointer"
-                      >
-                        {link.label}
-                      </button>
-                    )}
+                    <Link
+                      href={link.href}
+                      className="text-[13.5px] text-white/65 hover:text-white transition-colors"
+                    >
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>

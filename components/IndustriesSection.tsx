@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { INDUSTRIES } from "@/lib/industries";
 
@@ -50,22 +51,33 @@ export function IndustriesSection() {
               key={industry.slug}
               href={`/industries/${industry.slug}`}
               data-reveal
-              className="group flex items-center justify-between gap-2 rounded-[14px] border border-[#E7DCD2] bg-white px-4 py-4 sm:px-5 sm:py-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-orange hover:shadow-[0_10px_26px_rgba(21,40,73,0.07)]"
+              className="group flex flex-col overflow-hidden rounded-[14px] border border-[#E7DCD2] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-orange hover:shadow-[0_10px_26px_rgba(21,40,73,0.09)]"
             >
-              <span className="text-[14px] sm:text-[15px] font-semibold tracking-[-0.01em] text-[#152849] group-hover:text-brand-orange transition-colors">
-                {industry.name}
-              </span>
-              <svg
-                className="h-4 w-4 shrink-0 stroke-[2] text-[#B9ADA1] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-brand-orange"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
+              <div className="relative h-[92px] w-full overflow-hidden bg-[#F2EAE2] sm:h-[110px]">
+                <Image
+                  src={industry.image}
+                  alt={industry.imageAlt}
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.05]"
+                />
+              </div>
+              <div className="flex flex-1 items-center justify-between gap-2 px-4 py-3 sm:px-4 sm:py-3.5">
+                <span className="text-[13.5px] sm:text-[14.5px] font-semibold tracking-[-0.01em] text-[#152849] group-hover:text-brand-orange transition-colors">
+                  {industry.name}
+                </span>
+                <svg
+                  className="h-4 w-4 shrink-0 stroke-[2] text-[#B9ADA1] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-brand-orange"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </div>
             </Link>
           ))}
         </div>

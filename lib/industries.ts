@@ -5,6 +5,8 @@ export interface Industry {
   overview: string;
   focus: readonly string[];
   services: readonly string[];
+  image: string;
+  imageAlt: string;
 }
 
 export const INDUSTRIES: readonly Industry[] = [
@@ -26,6 +28,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Mechanical Services",
     ],
+    image: "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    imageAlt: "Manufacturing plant and industrial infrastructure",
   },
   {
     slug: "oil-and-gas",
@@ -45,6 +49,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Safety Training & Consultancy",
     ],
+    image: "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    imageAlt: "Oil and gas industrial facility",
   },
   {
     slug: "power-plants",
@@ -64,6 +70,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Electrical Works",
       "Audits & Inspection",
     ],
+    image: "/project-office.jpg",
+    imageAlt: "Power plant and infrastructure construction",
   },
   {
     slug: "solar",
@@ -83,6 +91,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Civil Works",
       "Audits & Inspection",
     ],
+    image: "https://i.pinimg.com/1200x/ad/94/47/ad944700a64af775ef3fa4f84a3c3fd4.jpg",
+    imageAlt: "Solar and commercial energy infrastructure",
   },
   {
     slug: "metro",
@@ -102,6 +112,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Electrical Works",
       "Mechanical Services",
     ],
+    image: "https://i.pinimg.com/1200x/39/df/a4/39dfa41d3563f27fa056f90f67fcf693.jpg",
+    imageAlt: "Metro station and public transport infrastructure",
   },
   {
     slug: "railway",
@@ -121,6 +133,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Electrical Works",
     ],
+    image: "https://i.pinimg.com/1200x/39/df/a4/39dfa41d3563f27fa056f90f67fcf693.jpg",
+    imageAlt: "Railway station and public infrastructure",
   },
   {
     slug: "airports",
@@ -140,6 +154,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Mechanical Services",
       "Audits & Inspection",
     ],
+    image: "https://i.pinimg.com/1200x/39/df/a4/39dfa41d3563f27fa056f90f67fcf693.jpg",
+    imageAlt: "Airport terminal building",
   },
   {
     slug: "warehouses",
@@ -159,6 +175,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Safety Solutions",
       "Electrical Works",
     ],
+    image: "/hero-poster.jpg",
+    imageAlt: "Warehouse and logistics infrastructure",
   },
   {
     slug: "cement",
@@ -178,6 +196,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Civil Works",
     ],
+    image: "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    imageAlt: "Cement plant industrial structure",
   },
   {
     slug: "steel",
@@ -197,6 +217,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Safety Training & Consultancy",
     ],
+    image: "/project-gururaj.jpg",
+    imageAlt: "Steel plant and commercial infrastructure",
   },
   {
     slug: "pharma",
@@ -216,6 +238,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Mechanical Services",
       "Audits & Inspection",
     ],
+    image: "https://i.pinimg.com/1200x/ad/94/47/ad944700a64af775ef3fa4f84a3c3fd4.jpg",
+    imageAlt: "Pharmaceutical facility building",
   },
   {
     slug: "healthcare",
@@ -235,6 +259,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Mechanical Services",
       "Safety Solutions",
     ],
+    image: "/project-school.jpg",
+    imageAlt: "Hospital and healthcare facility",
   },
   {
     slug: "mining",
@@ -254,6 +280,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Fire Safety Management",
       "Safety Training & Consultancy",
     ],
+    image: "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    imageAlt: "Mining and heavy industrial operations",
   },
   {
     slug: "construction",
@@ -273,6 +301,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Audits & Inspection",
       "Safety Training & Consultancy",
     ],
+    image: "/project-gururaj.jpg",
+    imageAlt: "Construction project site",
   },
   {
     slug: "infrastructure",
@@ -292,6 +322,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Audits & Inspection",
       "Fire Safety Management",
     ],
+    image: "https://i.pinimg.com/1200x/ad/94/47/ad944700a64af775ef3fa4f84a3c3fd4.jpg",
+    imageAlt: "Large infrastructure development project",
   },
   {
     slug: "automation",
@@ -311,6 +343,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Mechanical Services",
       "Safety Solutions",
     ],
+    image: "/hero-poster.jpg",
+    imageAlt: "Automated industrial facility",
   },
   {
     slug: "coal",
@@ -330,6 +364,8 @@ export const INDUSTRIES: readonly Industry[] = [
       "Audits & Inspection",
       "Safety Training & Consultancy",
     ],
+    image: "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    imageAlt: "Coal handling and industrial infrastructure",
   },
 ] as const;
 

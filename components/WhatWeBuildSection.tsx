@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 interface WhatWeBuildSectionProps {
   onOpenInquiry: (projectType?: string) => void;
 }
@@ -10,6 +12,7 @@ const SERVICE_CARDS = [
     description:
       "Scientific and technical safety consulting for factories, mines, and infrastructure projects.",
     projectType: "Safety Solutions",
+    slug: "safety-solutions",
     icon: "shield",
     items: [
       "Risk assessment & management",
@@ -23,6 +26,7 @@ const SERVICE_CARDS = [
     description:
       "Design, installation, and maintenance of reliable electrical systems and power distribution.",
     projectType: "Electrical Works",
+    slug: "electrical-works",
     icon: "bolt",
     items: [
       "Electrical design & engineering",
@@ -36,6 +40,7 @@ const SERVICE_CARDS = [
     description:
       "Integrated mechanical systems for industrial, commercial, and infrastructure facilities.",
     projectType: "Mechanical Services",
+    slug: "mechanical-services",
     icon: "gear",
     items: [
       "HVAC systems design & installation",
@@ -49,6 +54,7 @@ const SERVICE_CARDS = [
     description:
       "Structural design, construction management, and infrastructure development from concept to completion.",
     projectType: "Civil Works",
+    slug: "civil-works",
     icon: "road",
     items: [
       "Structural design & engineering",
@@ -118,7 +124,7 @@ export function WhatWeBuildSection({ onOpenInquiry }: WhatWeBuildSectionProps) {
                 </ul>
               </div>
 
-              <div className="mt-6">
+              <div className="mt-6 flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => onOpenInquiry(card.projectType)}
@@ -137,6 +143,12 @@ export function WhatWeBuildSection({ onOpenInquiry }: WhatWeBuildSectionProps) {
                     <path d="m9 18 6-6-6-6" />
                   </svg>
                 </button>
+                <Link
+                  href={`/services/${card.slug}`}
+                  className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#152849] underline-offset-4 transition-colors hover:text-brand-orange hover:underline"
+                >
+                  View service details
+                </Link>
               </div>
             </article>
           ))}

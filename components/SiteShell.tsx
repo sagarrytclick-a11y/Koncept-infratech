@@ -33,7 +33,7 @@ export function SiteShell({ children }: SiteShellProps) {
           : children}
       </main>
 
-      <Footer onOpenInquiry={handleOpenInquiry} />
+      <Footer />
 
       <ChatWidget />
 

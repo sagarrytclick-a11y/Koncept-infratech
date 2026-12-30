@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { INDUSTRIES } from "@/lib/industries";
+import { SERVICES } from "@/lib/services";
 import { BLOG_POSTS } from "@/lib/blog-data";
 
 const BASE_URL =
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "/",
     "/about",
+    "/services",
     "/industries",
     "/blog",
     "/contact",
@@ -23,6 +25,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: path === "/" ? 1 : 0.7,
+  }));
+
+  const serviceRoutes = SERVICES.map((service) => ({
+    url: `${BASE_URL}/services/${service.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
   }));
 
   const industryRoutes = INDUSTRIES.map((industry) => ({
@@ -39,5 +48,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...industryRoutes, ...blogRoutes];
+  return [
+    ...staticRoutes,
+    ...serviceRoutes,
+    ...industryRoutes,
+    ...blogRoutes,
+  ];
 }
