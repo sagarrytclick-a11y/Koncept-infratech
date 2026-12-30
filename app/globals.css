@@ -16,13 +16,23 @@
   --color-brand-orange: var(--brand-orange);
   --color-brand-orange-hover: var(--brand-orange-hover);
   --color-brand-gold: var(--brand-gold);
-  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", Arial, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", Arial, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   overflow-x: hidden;
+  font-weight: 500;
+}
+
+/* Keep text comfortably readable on white backgrounds. */
+.font-normal {
+  font-weight: 500;
+}
+
+.font-medium {
+  font-weight: 600;
 }
 
 @keyframes fade-up {

@@ -70,7 +70,7 @@ export function FaqSection() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="flex h-7 w-7 shrink-0 items-center justify-center text-[#152849] text-xl font-light"
+                    className="flex h-7 w-7 shrink-0 items-center justify-center text-[#152849] text-xl font-normal"
                   >
                     {isOpen ? "−" : "+"}
                   </span>
