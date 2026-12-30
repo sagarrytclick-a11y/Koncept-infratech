@@ -67,14 +67,23 @@ export async function POST(request: Request) {
   const port = Number(process.env.SMTP_PORT ?? "465");
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
-  const to = process.env.CONTACT_TO_EMAIL ?? user;
-  const from = process.env.SMTP_FROM ?? user;
+  const recipients = (
+    process.env.CONTACT_TO_EMAIL ??
+    process.env.ADMIN_EMAILS ??
+    user ??
+    ""
+  )
+    .split(/[,;]/)
+    .map((value) => value.trim())
+    .filter((value) => isValidEmail(value));
+  const from =
+    process.env.SMTP_FROM ?? (user ? `"Koncept Infratech Website" <${user}>` : "");
   const secure =
     process.env.SMTP_SECURE !== undefined
       ? process.env.SMTP_SECURE === "true"
       : port === 465;
 
-  if (!host || !user || !pass || !to || !from) {
+  if (!host || !user || !pass || recipients.length === 0 || !from) {
     return NextResponse.json(
       {
         ok: false,
@@ -139,9 +148,9 @@ export async function POST(request: Request) {
 
     await transporter.sendMail({
       from,
-      to,
+      to: recipients.join(", "),
       replyTo: email || undefined,
-      subject,
+      subject: `${subject} [${source}]`,
       text,
       html,
     });
