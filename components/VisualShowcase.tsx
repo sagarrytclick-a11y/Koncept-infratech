@@ -2,18 +2,18 @@ import Image from "next/image";
 
 const DEFAULT_ITEMS = [
   {
-    src: "/project-office.jpg",
-    alt: "Large infrastructure and construction site at dusk",
+    src: "https://i.pinimg.com/1200x/19/44/56/194456c992e5eeb99c266f66a0856abd.jpg",
+    alt: "Industrial and infrastructure project",
     label: "Industrial & Infrastructure",
   },
   {
-    src: "/project-school.jpg",
-    alt: "Institutional building project",
+    src: "https://i.pinimg.com/1200x/39/df/a4/39dfa41d3563f27fa056f90f67fcf693.jpg",
+    alt: "Institutional and public facilities project",
     label: "Institutional & Public Facilities",
   },
   {
-    src: "/project-gururaj.jpg",
-    alt: "Commercial building project",
+    src: "https://i.pinimg.com/1200x/ad/94/47/ad944700a64af775ef3fa4f84a3c3fd4.jpg",
+    alt: "Commercial and institutional project",
     label: "Commercial & Institutional Projects",
   },
 ] as const;
