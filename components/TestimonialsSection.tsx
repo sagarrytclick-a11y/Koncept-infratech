@@ -58,7 +58,7 @@ export function TestimonialsSection() {
               <article
                 key={value.title}
                 data-reveal
-                className="flex flex-col rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_12px_30px_rgba(21,40,73,0.06)]"
+                className="flex flex-col rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-5 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_12px_30px_rgba(21,40,73,0.06)] sm:p-6"
               >
                 <h3 className="text-[19px] font-semibold text-[#152849]">
                   {value.title}

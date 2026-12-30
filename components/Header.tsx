@@ -54,7 +54,7 @@ export function Header({ onOpenInquiry }: HeaderProps) {
               width={828}
               height={1006}
               priority
-              className="h-[64px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+              className="h-[56px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03] sm:h-[64px]"
             />
           </Link>
 

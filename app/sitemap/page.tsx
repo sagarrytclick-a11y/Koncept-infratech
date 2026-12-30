@@ -69,7 +69,7 @@ function SitemapCard({
 }) {
   return (
     <div
-      className={`rounded-[20px] border border-[#EDE1D5] p-6 ${className}`}
+      className={`rounded-[20px] border border-[#EDE1D5] p-5 sm:p-6 ${className}`}
     >
       <div className="flex items-center justify-between gap-4">
         <h2 className="text-[19px] font-semibold text-[#152849]">{title}</h2>

@@ -84,7 +84,7 @@ export function WhySection({ onOpenInquiry }: WhySectionProps) {
             <article
               key={item.number}
               data-reveal
-              className="group flex flex-col rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_12px_32px_rgba(21,40,73,0.06)]"
+              className="group flex flex-col rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-5 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_12px_32px_rgba(21,40,73,0.06)] sm:p-6"
             >
               <span className="text-[13px] font-bold tracking-[0.12em] text-brand-orange">
                 {item.number}
@@ -103,7 +103,7 @@ export function WhySection({ onOpenInquiry }: WhySectionProps) {
           <button
             type="button"
             onClick={() => onOpenInquiry("Safety Solutions")}
-            className="inline-flex items-center gap-1.5 rounded-full bg-brand-orange px-7 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_6px_18px_rgba(252,101,3,0.28)] transition-all hover:bg-brand-orange-hover active:scale-[0.98] cursor-pointer"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-brand-orange px-5 py-2.5 text-center text-[14.5px] font-semibold text-white shadow-[0_6px_18px_rgba(252,101,3,0.28)] transition-all hover:bg-brand-orange-hover active:scale-[0.98] sm:w-auto sm:px-7"
           >
             <span>Discuss Your Requirement</span>
             <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.4]" />

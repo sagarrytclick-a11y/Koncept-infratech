@@ -64,10 +64,10 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent"
       />
 
-      {/* Right-side Rotating Orbit Visual */}
+      {/* Right-side Rotating Orbit Visual (desktop/tablet only) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-3 top-4 z-10 h-[140px] w-[140px] select-none sm:right-8 sm:top-8 sm:h-[220px] sm:w-[220px] lg:right-10 lg:top-1/2 lg:h-[280px] lg:w-[280px] lg:-translate-y-1/2 xl:right-20 xl:h-[360px] xl:w-[360px]"
+        className="pointer-events-none absolute right-8 top-8 z-10 hidden h-[220px] w-[220px] select-none sm:right-8 sm:top-8 sm:h-[220px] sm:w-[220px] lg:right-10 lg:top-1/2 lg:block lg:h-[280px] lg:w-[280px] lg:-translate-y-1/2 xl:right-20 xl:h-[360px] xl:w-[360px]"
       >
         {/* Soft Ambient Glow */}
         <div className="absolute inset-[10%] rounded-full bg-[#3b82f6]/25 blur-3xl" />
@@ -113,17 +113,17 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Left Headline & Laurel Badges — vertically centered */}
+      {/* Left Headline & Laurel Badges — centered on mobile, vertically centered */}
       <div className="relative z-10 flex h-full w-full items-center">
-        <div className="mx-auto w-full max-w-[1440px] px-5 pb-6 pt-24 sm:px-8 sm:pb-8 sm:pt-28 lg:px-10 lg:py-10">
-          <h1 className="animate-fade-up max-w-[820px] text-[30px] sm:text-[40px] md:text-[46px] lg:max-w-[560px] lg:text-[46px] xl:max-w-[760px] xl:text-[52px] font-semibold leading-[1.15] tracking-[-0.02em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]">
+        <div className="mx-auto w-full max-w-[1440px] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-10">
+          <h1 className="animate-fade-up mx-auto max-w-[820px] text-center text-[28px] font-semibold leading-[1.16] tracking-[-0.02em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)] min-[380px]:text-[30px] sm:text-[40px] md:text-[46px] lg:mx-0 lg:max-w-[560px] lg:text-left lg:text-[46px] xl:max-w-[760px] xl:text-[52px]">
             Safety, Electrical, Mechanical &amp; Civil Solutions for{" "}
             <span className="text-shimmer">India&apos;s Infrastructure</span>
           </h1>
 
           {/* Laurel Badges */}
           <div
-            className="animate-fade-up mt-6 sm:mt-7 flex flex-wrap items-center gap-5 sm:gap-7"
+            className="animate-fade-up mt-6 flex flex-wrap items-center justify-center gap-4 sm:mt-7 sm:gap-7 lg:justify-start"
             style={{ animationDelay: "120ms" }}
           >
             {HERO_BADGES.map((badge) => (
@@ -184,16 +184,16 @@ function OrbitIcon({ label }: { label: (typeof ORBIT_ICONS)[number]["label"] }) 
 
 function LaurelBadge({ lines }: { lines: readonly string[] }) {
   return (
-    <div className="flex items-center gap-2 text-center select-none">
-      <LaurelBranch className="h-[58px] w-[22px] text-[#E6AE14] shrink-0" />
-      <div className="flex flex-col items-center justify-center leading-[1.3] text-[12px] sm:text-[13px] font-medium text-white/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)]">
+    <div className="flex items-center gap-1.5 text-center select-none sm:gap-2">
+      <LaurelBranch className="h-[48px] w-[18px] shrink-0 text-[#E6AE14] sm:h-[58px] sm:w-[22px]" />
+      <div className="flex flex-col items-center justify-center leading-[1.3] text-[11.5px] font-medium text-white/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.7)] sm:text-[13px]">
         {lines.map((line) => (
           <span key={line} className="whitespace-nowrap">
             {line}
           </span>
         ))}
       </div>
-      <LaurelBranch className="h-[58px] w-[22px] -scale-x-100 text-[#E6AE14] shrink-0" />
+      <LaurelBranch className="h-[48px] w-[18px] shrink-0 -scale-x-100 text-[#E6AE14] sm:h-[58px] sm:w-[22px]" />
     </div>
   );
 }

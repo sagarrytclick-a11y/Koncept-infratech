@@ -15,7 +15,7 @@ export function ContactHero() {
           <p className="mb-2.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-orange">
             Contact Us
           </p>
-          <h1 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849] sm:text-[42px]">
+          <h1 className="text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849] sm:text-[42px]">
             Let&apos;s Discuss Your Next Project
           </h1>
           <p className="mt-3 max-w-[640px] text-[15.5px] leading-[1.65] text-[#5B5550]">

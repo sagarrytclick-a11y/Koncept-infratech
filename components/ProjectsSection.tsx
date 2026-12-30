@@ -124,7 +124,7 @@ export function ProjectsSection({ onOpenInquiry }: ProjectsSectionProps) {
               key={item.id}
               data-reveal
               onClick={() => onOpenInquiry("Fire Safety Management")}
-              className="group relative snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%-48px)/3)] min-h-[280px] sm:min-h-[300px] overflow-hidden rounded-[20px] bg-gradient-to-br from-[#152849] via-[#1b3a66] to-[#0d1b33] p-6 sm:p-7 text-white cursor-pointer"
+              className="group relative min-h-[280px] w-[82%] shrink-0 snap-start overflow-hidden rounded-[20px] bg-gradient-to-br from-[#152849] via-[#1b3a66] to-[#0d1b33] p-6 pb-16 pr-12 text-white sm:min-h-[300px] sm:w-[46%] sm:p-7 sm:pb-16 sm:pr-14 lg:w-[calc((100%-48px)/3)] cursor-pointer"
             >
               <span className="text-[12px] font-bold tracking-[0.16em] text-brand-gold">
                 FIRE SAFETY · {item.id}
@@ -148,7 +148,7 @@ export function ProjectsSection({ onOpenInquiry }: ProjectsSectionProps) {
           <button
             type="button"
             onClick={() => onOpenInquiry("Fire Safety Management")}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E5B89B] bg-white px-7 py-2.5 text-[14.5px] font-semibold text-brand-orange transition-all hover:border-brand-orange hover:bg-brand-orange hover:text-white active:scale-[0.98] cursor-pointer"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#E5B89B] bg-white px-5 py-2.5 text-center text-[14.5px] font-semibold text-brand-orange transition-all hover:border-brand-orange hover:bg-brand-orange hover:text-white active:scale-[0.98] sm:w-auto sm:px-7"
           >
             <span>Request Fire Safety Assessment</span>
             <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.4]" />

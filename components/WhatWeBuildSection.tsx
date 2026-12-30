@@ -95,7 +95,7 @@ export function WhatWeBuildSection({ onOpenInquiry }: WhatWeBuildSectionProps) {
             <article
               key={card.projectType}
               data-reveal
-              className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 sm:p-8 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_14px_36px_rgba(21,40,73,0.07)]"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-5 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_14px_36px_rgba(21,40,73,0.07)] sm:p-8"
             >
               <div>
                 <div className="flex items-start gap-4">

@@ -6,7 +6,7 @@ export function ChatWidget() {
   return (
     <div
       data-lenis-prevent
-      className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-center gap-3"
+      className="fixed bottom-4 right-4 z-40 flex flex-col items-center gap-2.5 sm:bottom-6 sm:right-6 sm:gap-3"
     >
       {/* Floating WhatsApp Button */}
       <a
@@ -15,10 +15,10 @@ export function ChatWidget() {
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
-        className="flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-all hover:bg-[#1ebe5d] hover:scale-105 active:scale-95"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] transition-all hover:scale-105 hover:bg-[#1ebe5d] active:scale-95 sm:h-14 sm:w-14"
       >
         <svg
-          className="h-7 w-7 fill-current"
+          className="h-6 w-6 fill-current sm:h-7 sm:w-7"
           viewBox="0 0 24 24"
           aria-hidden="true"
         >
@@ -31,7 +31,7 @@ export function ChatWidget() {
         href={`tel:${CONTACT_CONFIG.phone}`}
         aria-label={`Call ${CONTACT_CONFIG.phoneDisplay}`}
         title={`Call ${CONTACT_CONFIG.phoneDisplay}`}
-        className="flex h-13 w-13 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-brand-orange text-white shadow-[0_8px_24px_rgba(252,101,3,0.45)] transition-all hover:bg-brand-orange-hover hover:scale-105 active:scale-95"
+        className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-orange text-white shadow-[0_8px_24px_rgba(252,101,3,0.45)] transition-all hover:scale-105 hover:bg-brand-orange-hover active:scale-95 sm:h-14 sm:w-14"
       >
         <svg
           className="h-6 w-6"

@@ -22,7 +22,7 @@ export function MobileNav({ open, onClose, onOpenInquiry }: MobileNavProps) {
   if (!open) return null;
 
   return (
-    <div className="max-h-[calc(100svh-72px)] overflow-y-auto border-t border-neutral-100 bg-white px-5 pb-6 pt-4 shadow-lg lg:hidden">
+    <div className="absolute inset-x-0 top-full z-50 max-h-[calc(100svh-8rem)] overflow-y-auto overscroll-contain border-t border-neutral-100 bg-white px-5 pb-6 pt-4 shadow-[0_18px_40px_rgba(21,40,73,0.15)] lg:hidden">
       <div className="flex flex-col gap-1">
         <p className={SECTION_LABEL}>About</p>
         {ABOUT_LINKS.map((link) => (

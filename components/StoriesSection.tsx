@@ -98,7 +98,7 @@ export function StoriesSection({ onOpenInquiry }: StoriesSectionProps) {
           <button
             type="button"
             onClick={() => onOpenInquiry("Audits & Inspection")}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E5B89B] bg-white px-7 py-2.5 text-[14.5px] font-semibold text-brand-orange transition-all hover:border-brand-orange hover:bg-brand-orange hover:text-white active:scale-[0.98]"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#E5B89B] bg-white px-5 py-2.5 text-center text-[14.5px] font-semibold text-brand-orange transition-all hover:border-brand-orange hover:bg-brand-orange hover:text-white active:scale-[0.98] sm:w-auto sm:px-7"
           >
             <span>Book an Audit &amp; Safety Consultation</span>
             <ChevronRightIcon className="h-3.5 w-3.5 stroke-[2.4]" />

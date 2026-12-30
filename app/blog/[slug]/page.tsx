@@ -40,7 +40,7 @@ export default async function BlogDetailPage({
     <SiteShell>
       <article className="w-full bg-white py-8 sm:py-12">
         <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr,300px]">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr,300px] lg:gap-12">
             <div>
               <Link
                 href="/blog"
@@ -59,7 +59,7 @@ export default async function BlogDetailPage({
                 </span>
               </div>
 
-              <h1 className="text-[28px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#152849] sm:text-[38px]">
+              <h1 className="text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#152849] sm:text-[38px]">
                 {post.title}
               </h1>
 

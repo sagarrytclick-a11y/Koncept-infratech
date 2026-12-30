@@ -14,7 +14,7 @@ export function ContactClient() {
           <ContactChannels />
 
           <div className="lg:col-span-7">
-            <div className="rounded-[22px] border border-[#E7DCD2] bg-white p-6 shadow-[0_12px_34px_rgba(21,40,73,0.06)] sm:p-9">
+            <div className="rounded-[22px] border border-[#E7DCD2] bg-white p-5 shadow-[0_12px_34px_rgba(21,40,73,0.06)] sm:p-9">
               <h2 className="mb-6 text-[22px] font-semibold text-[#152849]">
                 Request a Callback
               </h2>

@@ -23,7 +23,7 @@ export function AboutProcess() {
             {ABOUT_WORK_STEPS.map((item) => (
               <article
                 key={item.step}
-                className="flex flex-col rounded-[20px] border border-[#EDE1D5] bg-white p-6 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_12px_30px_rgba(21,40,73,0.06)]"
+                className="flex flex-col rounded-[20px] border border-[#EDE1D5] bg-white p-5 transition-all duration-300 hover:border-[#E2BFA2] hover:shadow-[0_12px_30px_rgba(21,40,73,0.06)] sm:p-6"
               >
                 <span className="text-[13px] font-bold tracking-[0.12em] text-brand-orange">
                   {item.step}
@@ -42,7 +42,7 @@ export function AboutProcess() {
 
       <section className="w-full bg-white pb-10 sm:pb-12">
         <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-          <div className="rounded-[24px] border border-[#EDE1D5] bg-[#FFF9F4] p-7 sm:p-10">
+          <div className="rounded-[24px] border border-[#EDE1D5] bg-[#FFF9F4] p-5 sm:p-10">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orange">

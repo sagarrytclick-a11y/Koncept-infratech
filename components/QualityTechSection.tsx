@@ -15,7 +15,7 @@ export function QualityTechSection() {
     <section
       id="quality-checks"
       aria-labelledby="quality-heading"
-      className="relative w-full aspect-video min-h-[420px] sm:min-h-[520px] max-h-[820px] overflow-hidden bg-[#0d0a0f]"
+      className="relative flex min-h-[500px] w-full flex-col justify-between overflow-hidden bg-[#0d0a0f] py-7 sm:min-h-[560px] sm:py-10 lg:min-h-[640px]"
     >
       {/* Full-Bleed Section Background Video */}
       <video
@@ -42,17 +42,17 @@ export function QualityTechSection() {
       />
 
       {/* Section Heading at Top-Left */}
-      <div className="relative z-10 w-full px-4 sm:px-8 lg:px-10 pt-7 sm:pt-10">
+      <div className="relative z-10 w-full px-4 sm:px-8 lg:px-10">
         <h2
           id="quality-heading"
           data-reveal
-          className="max-w-[760px] text-[26px] sm:text-[34px] lg:text-[36px] font-semibold leading-[1.2] tracking-[-0.02em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]"
+          className="max-w-[760px] text-[26px] font-semibold leading-[1.2] tracking-[-0.02em] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)] sm:text-[34px] lg:text-[36px]"
         >
           Quality Control &amp; Audit, Powered by Expertise
         </h2>
         <p
           data-reveal
-          className="mt-3 max-w-[640px] text-[14px] sm:text-[15.5px] leading-[1.6] text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]"
+          className="mt-3 max-w-[640px] text-[14px] leading-[1.6] text-white/85 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)] sm:text-[15.5px]"
         >
           Our primary focus remains on infrastructure projects and industrial
           safety, including audits — backed by a dedicated in-house equipment
@@ -61,7 +61,7 @@ export function QualityTechSection() {
       </div>
 
       {/* Equipment Chips at Bottom-Left */}
-      <div className="absolute inset-x-0 bottom-0 z-10 px-4 sm:px-8 lg:px-10 pb-7 sm:pb-10">
+      <div className="relative z-10 mt-12 w-full px-4 pb-1 sm:mt-16 sm:px-8 lg:px-10">
         <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/70">
           Our Equipment
         </p>
@@ -69,7 +69,7 @@ export function QualityTechSection() {
           {EQUIPMENT.map((item) => (
             <span
               key={item}
-              className="rounded-full border border-white/20 bg-black/35 px-3 py-1.5 text-[11.5px] sm:text-[12.5px] font-medium text-white/90 backdrop-blur-sm"
+              className="rounded-full border border-white/20 bg-black/35 px-3 py-1.5 text-[11.5px] font-medium text-white/90 backdrop-blur-sm sm:text-[12.5px]"
             >
               {item}
             </span>

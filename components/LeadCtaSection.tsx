@@ -41,14 +41,14 @@ export function LeadCtaSection() {
       className="w-full bg-white py-4 sm:py-5"
     >
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <div className="rounded-[24px] border border-[#EDE1D5] bg-[#FFF9F4] p-7 sm:p-11 lg:p-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="rounded-[24px] border border-[#EDE1D5] bg-[#FFF9F4] p-5 sm:p-11 lg:p-14">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy & Metrics */}
-            <div className="lg:col-span-7 flex flex-col justify-between h-full">
+            <div className="flex h-full flex-col justify-between lg:col-span-7">
               <h2
                 id="cta-heading"
                 data-reveal
-                className="max-w-[560px] text-[32px] sm:text-[42px] lg:text-[46px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#152849]"
+                className="max-w-[560px] text-[28px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849] sm:text-[42px] sm:leading-[1.12] lg:text-[46px]"
               >
                 Ready to Build Safer, Stronger Infrastructure?
               </h2>
@@ -58,20 +58,20 @@ export function LeadCtaSection() {
                 facility or project.
               </p>
 
-              <div className="mt-10 lg:mt-16 flex flex-wrap items-center gap-y-5">
+              <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 sm:mt-10 sm:flex sm:flex-wrap sm:items-center lg:mt-16">
                 {CTA_STATS.map((stat, idx) => (
                   <div
                     key={stat.label}
-                    className={`pr-7 sm:pr-9 ${
+                    className={`${
                       idx > 0
-                        ? "border-l border-[#E4D5C7] pl-7 sm:pl-9"
+                        ? "sm:border-l sm:border-[#E4D5C7] sm:pl-9"
                         : ""
-                    }`}
+                    } sm:pr-9`}
                   >
-                    <p className="text-[28px] sm:text-[32px] font-semibold leading-none text-brand-orange">
+                    <p className="text-[28px] font-semibold leading-none text-brand-orange sm:text-[32px]">
                       {stat.value}
                     </p>
-                    <p className="mt-2 text-[13.5px] sm:text-[14px] text-[#5B5550]">
+                    <p className="mt-2 text-[13px] text-[#5B5550] sm:text-[14px]">
                       {stat.label}
                     </p>
                   </div>
@@ -83,7 +83,7 @@ export function LeadCtaSection() {
             <div className="lg:col-span-5">
               <div
                 data-reveal
-                className="rounded-[20px] border border-[#EAE0D6] bg-white p-6 sm:p-7 shadow-[0_10px_30px_rgba(21,40,73,0.05)]"
+                className="rounded-[20px] border border-[#EAE0D6] bg-white p-5 shadow-[0_10px_30px_rgba(21,40,73,0.05)] sm:p-7"
               >
                 <h3 className="text-[19px] font-semibold text-[#152849] mb-5">
                   Talk to Our Expert
@@ -118,7 +118,7 @@ export function LeadCtaSection() {
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Name"
                       aria-label="Full Name"
-                      className="h-12 w-full rounded-xl border border-[#E2D6CB] px-4 text-[14.5px] text-[#152849] placeholder:text-[#8E867E] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15"
+                      className="h-12 w-full rounded-xl border border-[#E2D6CB] px-4 text-[16px] text-[#152849] placeholder:text-[#8E867E] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15 sm:text-[14.5px]"
                     />
 
                     <div className="flex h-12 items-center rounded-xl border border-[#E2D6CB] px-3.5 focus-within:border-brand-orange focus-within:ring-2 focus-within:ring-brand-orange/15">
@@ -133,7 +133,7 @@ export function LeadCtaSection() {
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Phone Number"
                         aria-label="Phone Number"
-                        className="h-full w-full bg-transparent pl-3 text-[14.5px] text-[#152849] placeholder:text-[#8E867E] focus:outline-none"
+                        className="h-full min-w-0 flex-1 bg-transparent pl-3 text-[16px] text-[#152849] placeholder:text-[#8E867E] focus:outline-none sm:text-[14.5px]"
                       />
                     </div>
 
@@ -141,7 +141,7 @@ export function LeadCtaSection() {
                       value={service}
                       onChange={(e) => setService(e.target.value)}
                       aria-label="Service"
-                      className="h-12 w-full rounded-xl border border-[#E2D6CB] bg-white px-4 text-[14.5px] text-[#152849] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15"
+                      className="h-12 w-full rounded-xl border border-[#E2D6CB] bg-white px-4 text-[16px] text-[#152849] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15 sm:text-[14.5px]"
                     >
                       {FORM_SERVICES.map((option) => (
                         <option key={option} value={option}>
@@ -159,7 +159,7 @@ export function LeadCtaSection() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="mt-1 inline-flex h-11 items-center gap-1.5 rounded-full bg-brand-orange px-7 text-[14.5px] font-semibold text-white shadow-[0_6px_16px_rgba(252,101,3,0.28)] transition-all hover:bg-brand-orange-hover active:scale-[0.98] disabled:opacity-65 disabled:cursor-not-allowed cursor-pointer"
+                      className="mt-1 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-brand-orange px-7 text-[14.5px] font-semibold text-white shadow-[0_6px_16px_rgba(252,101,3,0.28)] transition-all hover:bg-brand-orange-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
                     >
                       <span>{submitting ? "Sending..." : "Get in Touch"}</span>
                       {!submitting && (

@@ -67,7 +67,7 @@ export function BlogListClient() {
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-6">
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                   <div>
                     <p className="text-[12px] text-[#7A736C]">
                       {post.date} &middot; {post.readTime}

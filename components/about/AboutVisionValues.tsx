@@ -12,7 +12,7 @@ export function AboutVisionValues() {
             Vision &amp; Mission
           </h2>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <article className="rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 sm:p-8">
+            <article className="rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-5 sm:p-8">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orange">
                 Our Vision
               </p>
@@ -28,7 +28,7 @@ export function AboutVisionValues() {
               </p>
             </article>
 
-            <article className="rounded-[20px] border border-[#E7D8CB] bg-gradient-to-br from-[#152849] via-[#1b3a66] to-[#0d1b33] p-6 text-white sm:p-8">
+            <article className="rounded-[20px] border border-[#E7D8CB] bg-gradient-to-br from-[#152849] via-[#1b3a66] to-[#0d1b33] p-5 text-white sm:p-8">
               <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-gold">
                 Our Mission
               </p>
@@ -63,7 +63,7 @@ export function AboutVisionValues() {
             {ABOUT_VALUES.map((item, index) => (
               <article
                 key={item.title}
-                className="rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6"
+                className="rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-5 sm:p-6"
               >
                 <span className="text-[12px] font-bold tracking-[0.14em] text-brand-orange">
                   0{index + 1}
@@ -78,7 +78,7 @@ export function AboutVisionValues() {
             ))}
           </div>
 
-          <div className="mt-6 rounded-[20px] border border-[#E7D8CB] bg-white p-6 sm:p-7">
+          <div className="mt-6 rounded-[20px] border border-[#E7D8CB] bg-white p-5 sm:p-7">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orange">
               Our Philosophy
             </p>

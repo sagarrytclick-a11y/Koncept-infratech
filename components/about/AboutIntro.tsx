@@ -18,7 +18,7 @@ export function AboutIntro() {
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-brand-orange">
             Who We Are
           </p>
-          <h1 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849] sm:text-[42px] lg:text-[46px]">
+          <h1 className="text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849] sm:text-[42px] lg:text-[46px]">
             Safety, Electrical, Mechanical &amp; Civil Solutions for
             Infrastructure
           </h1>
@@ -45,17 +45,17 @@ export function AboutIntro() {
               </span>
             ))}
           </div>
-          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+          <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <Link
               href="/contact"
-              className="inline-flex h-11 items-center gap-1.5 rounded-full bg-brand-orange px-7 text-[14.5px] font-semibold text-white shadow-[0_6px_16px_rgba(252,101,3,0.25)] transition-all hover:bg-brand-orange-hover"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-brand-orange px-7 text-[14.5px] font-semibold text-white shadow-[0_6px_16px_rgba(252,101,3,0.25)] transition-all hover:bg-brand-orange-hover"
             >
               <span>Talk to Our Team</span>
               <span aria-hidden="true">&rsaquo;</span>
             </Link>
             <Link
               href="/industries"
-              className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[#D4C7BA] bg-white px-6 text-[14.5px] font-semibold text-[#152849] transition-colors hover:border-brand-orange hover:text-brand-orange"
+              className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-[#D4C7BA] bg-white px-6 text-[14.5px] font-semibold text-[#152849] transition-colors hover:border-brand-orange hover:text-brand-orange"
             >
               <span>Industries We Serve</span>
             </Link>
@@ -66,9 +66,10 @@ export function AboutIntro() {
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-[#E5D7C9] bg-white p-3 shadow-[0_14px_38px_rgba(21,40,73,0.08)]">
             <div className="relative h-full w-full overflow-hidden rounded-[14px]">
               <Image
-                src="/quality-poster.jpg"
+                src="https://i.pinimg.com/1200x/b0/79/c8/b079c800204c9319b27a8a31cfe2cf11.jpg"
                 alt="Koncept Infratech industrial safety and infrastructure works"
                 fill
+                priority
                 sizes="(max-width: 1024px) 100vw, 480px"
                 className="object-cover object-center"
               />

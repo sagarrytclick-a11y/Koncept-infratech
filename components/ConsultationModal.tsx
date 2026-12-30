@@ -65,18 +65,18 @@ export function ConsultationModal({
   return (
     <div
       data-lenis-prevent
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-3 backdrop-blur-[2px] sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="consultation-modal-title"
       onClick={handleResetAndClose}
     >
       <div
-        className="animate-fade-in relative grid w-full max-w-[820px] grid-cols-1 md:grid-cols-12 overflow-hidden overflow-y-auto max-h-[calc(100svh-2rem)] rounded-[24px] bg-white shadow-[0_28px_80px_rgba(0,0,0,0.35)]"
+        className="animate-fade-in relative grid max-h-[calc(100svh-1.5rem)] w-full max-w-[820px] grid-cols-1 overflow-y-auto overflow-x-hidden overscroll-contain rounded-[20px] bg-white shadow-[0_28px_80px_rgba(0,0,0,0.35)] sm:max-h-[calc(100svh-2rem)] sm:rounded-[24px] lg:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Left: Photo With Curved Top-Right Corner */}
-        <div className="relative hidden md:block md:col-span-6 min-h-[470px] overflow-hidden bg-[#FFF9F4]">
+        {/* Left: Photo With Curved Top-Right Corner (large screens only) */}
+        <div className="relative hidden min-h-[470px] overflow-hidden bg-[#FFF9F4] lg:col-span-6 lg:block">
           <div className="relative h-full w-full overflow-hidden rounded-tr-[120px]">
             <Image
               src="/quality-poster.jpg"
@@ -89,19 +89,19 @@ export function ConsultationModal({
         </div>
 
         {/* Right: Clean Form Panel */}
-        <div className="relative md:col-span-6 flex flex-col justify-center bg-white px-7 py-9 sm:px-10 sm:py-11">
+        <div className="relative flex min-w-0 flex-col justify-center bg-white px-5 py-8 sm:px-8 sm:py-10 lg:col-span-6 lg:px-10 lg:py-11">
           {/* Close Button */}
           <button
             type="button"
             onClick={handleResetAndClose}
             aria-label="Close modal"
-            className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full text-[#2A2520] transition-colors hover:bg-neutral-100 hover:text-brand-orange cursor-pointer"
+            className="absolute right-3 top-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-[#2A2520] transition-colors hover:bg-neutral-100 hover:text-brand-orange sm:right-5 sm:top-5 sm:h-9 sm:w-9"
           >
             <CloseIcon className="h-5 w-5 stroke-[1.8]" />
           </button>
 
           {submitted ? (
-            <div className="rounded-2xl bg-[#FFF5EE] p-6 text-center">
+            <div className="rounded-2xl bg-[#FFF5EE] p-5 text-center sm:p-6">
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-orange text-white">
                 <CheckIcon className="h-6 w-6" />
               </div>
@@ -128,14 +128,14 @@ export function ConsultationModal({
             <>
               <h2
                 id="consultation-modal-title"
-                className="pr-8 text-[22px] sm:text-[24px] font-semibold leading-[1.28] tracking-[-0.02em] text-[#1F1B18] mb-7"
+                className="mb-5 pr-10 text-[20px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#1F1B18] sm:mb-7 sm:pr-8 sm:text-[24px]"
               >
                 Safety, Electrical, Mechanical
                 <br />
                 &amp; Civil Works for Your Project
               </h2>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4">
                 <input
                   id="inquiry-name"
                   type="text"
@@ -144,7 +144,7 @@ export function ConsultationModal({
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Name"
                   aria-label="Name"
-                  className="h-12 w-full rounded-[12px] border border-[#DDD6CE] bg-white px-4 text-[15px] text-[#152849] placeholder:text-[#7E766E] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15"
+                  className="h-12 w-full rounded-[12px] border border-[#DDD6CE] bg-white px-4 text-[16px] text-[#152849] placeholder:text-[#7E766E] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15 sm:text-[15px]"
                 />
 
                 <div className="flex h-12 w-full items-center rounded-[12px] border border-[#DDD6CE] bg-white px-3.5 focus-within:border-brand-orange focus-within:ring-2 focus-within:ring-brand-orange/15">
@@ -168,7 +168,7 @@ export function ConsultationModal({
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Phone Number"
                     aria-label="Phone Number"
-                    className="h-full w-full bg-transparent text-[15px] text-[#152849] placeholder:text-[#7E766E] focus:outline-none"
+                    className="h-full min-w-0 flex-1 bg-transparent text-[16px] text-[#152849] placeholder:text-[#7E766E] focus:outline-none sm:text-[15px]"
                   />
                 </div>
 
@@ -178,7 +178,7 @@ export function ConsultationModal({
                     value={projectType}
                     onChange={(e) => onChangeProjectType(e.target.value)}
                     aria-label="Service"
-                    className="h-12 w-full appearance-none rounded-[12px] border border-[#DDD6CE] bg-white pl-4 pr-10 text-[15px] text-[#1F1B18] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15"
+                    className="h-12 w-full appearance-none rounded-[12px] border border-[#DDD6CE] bg-white pl-4 pr-10 text-[16px] text-[#1F1B18] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15 sm:text-[15px]"
                   >
                     {FORM_SERVICES.map((service) => (
                       <option key={service} value={service}>
@@ -195,11 +195,11 @@ export function ConsultationModal({
                   </p>
                 )}
 
-                <div className="pt-2">
+                <div className="pt-1 sm:pt-2">
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex h-11 items-center gap-1.5 rounded-full bg-brand-orange px-7 text-[14.5px] font-semibold text-white shadow-[0_6px_18px_rgba(252,101,3,0.3)] transition-all hover:bg-brand-orange-hover active:scale-[0.98] disabled:opacity-65 disabled:cursor-not-allowed cursor-pointer"
+                    className="inline-flex h-11 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-brand-orange px-7 text-[14.5px] font-semibold text-white shadow-[0_6px_18px_rgba(252,101,3,0.3)] transition-all hover:bg-brand-orange-hover active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
                   >
                     <span>
                       {submitting ? "Sending..." : "Let's Get Started"}

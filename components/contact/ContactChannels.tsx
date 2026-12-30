@@ -21,11 +21,11 @@ const CONTACT_CHANNELS = [
 
 export function ContactChannels() {
   return (
-    <div className="space-y-5 lg:col-span-5">
+    <div className="space-y-4 sm:space-y-5 lg:col-span-5">
       {CONTACT_CHANNELS.map((item) => (
         <div
           key={item.title}
-          className="rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-6"
+          className="rounded-[20px] border border-[#EDE1D5] bg-[#FFF9F4] p-5 sm:p-6"
         >
           <h2 className="text-[17px] font-semibold text-[#152849]">
             {item.title}

@@ -5,7 +5,7 @@ export function ContactOffices() {
     <section className="w-full bg-white pb-10 sm:pb-14">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-          <div className="rounded-[22px] border border-[#EDE1D5] bg-[#FFF9F4] p-6 sm:p-8 lg:col-span-5">
+          <div className="rounded-[22px] border border-[#EDE1D5] bg-[#FFF9F4] p-5 sm:p-8 lg:col-span-5">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-orange">
               Our Offices
             </p>

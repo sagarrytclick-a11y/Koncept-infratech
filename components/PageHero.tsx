@@ -14,7 +14,7 @@ export function PageHero({ eyebrow, title, description, children }: PageHeroProp
         <p className="mb-2.5 text-xs font-bold uppercase tracking-[0.14em] text-brand-orange">
           {eyebrow}
         </p>
-        <h1 className="max-w-[820px] text-[32px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849] sm:text-[42px]">
+        <h1 className="max-w-[820px] text-[30px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#152849] sm:text-[42px]">
           {title}
         </h1>
         <p className="mt-3 max-w-[680px] text-[15.5px] leading-[1.65] text-[#5B5550]">

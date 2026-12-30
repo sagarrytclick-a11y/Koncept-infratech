@@ -53,11 +53,11 @@ export function IndustriesSection() {
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.05]"
                 />
               </div>
-              <div className="flex flex-1 items-center justify-between gap-2 px-4 py-3 sm:px-4 sm:py-3.5">
-                <span className="text-[13.5px] sm:text-[14.5px] font-semibold tracking-[-0.01em] text-[#152849] group-hover:text-brand-orange transition-colors">
+              <div className="flex flex-1 items-center justify-between gap-1.5 px-3 py-2.5 sm:gap-2 sm:px-4 sm:py-3.5">
+                <span className="text-[12.5px] font-semibold tracking-[-0.01em] text-[#152849] transition-colors group-hover:text-brand-orange sm:text-[14.5px]">
                   {industry.name}
                 </span>
-                <ChevronRightIcon className="h-4 w-4 shrink-0 stroke-[2] text-[#B9ADA1] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-brand-orange" />
+                <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 stroke-[2] text-[#B9ADA1] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-brand-orange sm:h-4 sm:w-4" />
               </div>
             </Link>
           ))}
