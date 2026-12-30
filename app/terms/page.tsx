@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
+import { JsonLd } from "@/components/JsonLd";
+import { buildMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions | Koncept Infratech",
-  description:
-    "Terms and conditions governing the use of the Koncept Infratech website and inquiry services.",
-};
+const description =
+  "Terms and conditions governing the use of the Koncept Infratech website and inquiry services.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Terms & Conditions",
+  description,
+  path: "/terms",
+});
 
 const SECTIONS = [
   {
@@ -32,12 +37,21 @@ const SECTIONS = [
 
 export default function TermsPage() {
   return (
-    <LegalPageLayout
-      eyebrow="Legal"
-      title="Terms & Conditions"
-      updatedAt="December 2026"
-      intro="Please read these terms carefully before using the Koncept Infratech website or submitting an inquiry."
-      sections={SECTIONS}
-    />
+    <>
+      <JsonLd
+        data={webPageSchema({
+          title: "Terms & Conditions | Koncept Infratech",
+          description,
+          path: "/terms",
+        })}
+      />
+      <LegalPageLayout
+        eyebrow="Legal"
+        title="Terms & Conditions"
+        updatedAt="December 2026"
+        intro="Please read these terms carefully before using the Koncept Infratech website or submitting an inquiry."
+        sections={SECTIONS}
+      />
+    </>
   );
 }

@@ -3,7 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/SiteShell";
+import { JsonLd } from "@/components/JsonLd";
 import { BLOG_POSTS, getBlogPost } from "@/lib/blog-data";
+import {
+  blogPostingSchema,
+  breadcrumbSchema,
+  buildMetadata,
+  publishedIsoDate,
+  SITE_URL,
+  webPageSchema,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -17,12 +26,32 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getBlogPost(slug);
   if (!post) {
-    return { title: "Article Not Found | Koncept Infratech" };
+    return {
+      title: { absolute: "Article Not Found | Koncept Infratech" },
+      robots: { index: false, follow: false },
+    };
   }
-  return {
-    title: `${post.title} | Koncept Infratech`,
+  const publishedDate = publishedIsoDate(post.date);
+  return buildMetadata({
+    title: post.title,
     description: post.excerpt,
-  };
+    path: `/blog/${post.slug}`,
+    image: post.imageSrc,
+    imageAlt: post.imageAlt,
+    type: "article",
+    keywords: [
+      post.title,
+      post.category,
+      "industrial safety",
+      "infrastructure",
+      "Koncept Infratech",
+    ],
+    publishedTime: publishedDate,
+    modifiedTime: publishedDate,
+    authors: [`${SITE_URL}/about`],
+    section: post.category,
+    tags: [post.category, "Safety", "Infrastructure"],
+  });
 }
 
 export default async function BlogDetailPage({
@@ -37,7 +66,23 @@ export default async function BlogDetailPage({
   const related = BLOG_POSTS.filter((item) => item.slug !== post.slug).slice(0, 2);
 
   return (
-    <SiteShell>
+    <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            title: `${post.title} | Koncept Infratech`,
+            description: post.excerpt,
+            path: `/blog/${post.slug}`,
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+          blogPostingSchema(post),
+        ]}
+      />
+      <SiteShell>
       <article className="w-full bg-white py-8 sm:py-12">
         <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr,300px] lg:gap-12">
@@ -145,6 +190,7 @@ export default async function BlogDetailPage({
           </div>
         </div>
       </section>
-    </SiteShell>
+      </SiteShell>
+    </>
   );
 }

@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
+import { JsonLd } from "@/components/JsonLd";
+import { buildMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Disclaimer | Koncept Infratech",
-  description:
-    "Legal disclaimer regarding content, service information, and technical references on the Koncept Infratech website.",
-};
+const description =
+  "Legal disclaimer regarding content, service information, and technical references on the Koncept Infratech website.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Disclaimer",
+  description,
+  path: "/disclaimer",
+});
 
 const SECTIONS = [
   {
@@ -28,12 +33,21 @@ const SECTIONS = [
 
 export default function DisclaimerPage() {
   return (
-    <LegalPageLayout
-      eyebrow="Legal"
-      title="Disclaimer"
-      updatedAt="December 2026"
-      intro="Please note the limitations and scope of information published on the Koncept Infratech website."
-      sections={SECTIONS}
-    />
+    <>
+      <JsonLd
+        data={webPageSchema({
+          title: "Disclaimer | Koncept Infratech",
+          description,
+          path: "/disclaimer",
+        })}
+      />
+      <LegalPageLayout
+        eyebrow="Legal"
+        title="Disclaimer"
+        updatedAt="December 2026"
+        intro="Please note the limitations and scope of information published on the Koncept Infratech website."
+        sections={SECTIONS}
+      />
+    </>
   );
 }

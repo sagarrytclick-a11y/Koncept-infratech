@@ -2,20 +2,58 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
+import { JsonLd } from "@/components/JsonLd";
 import { CtaBanner } from "@/components/CtaBanner";
 import { PageHero } from "@/components/PageHero";
 import { ChevronRightIcon } from "@/components/icons";
 import { INDUSTRIES } from "@/lib/industries";
+import {
+  buildMetadata,
+  itemListSchema,
+  webPageSchema,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Industries We Serve | Koncept Infratech",
-  description:
-    "Koncept Infratech supports manufacturing, oil & gas, power plants, solar, metro, railway, airports, warehouses, cement, steel, pharma, healthcare, mining, construction, infrastructure, automation and coal with safety, electrical, mechanical and civil solutions.",
-};
+const description =
+  "Koncept Infratech delivers safety, fire safety, electrical, mechanical and civil solutions for manufacturing, oil & gas, power, infrastructure and 17 industries across India.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Industries We Serve",
+  description,
+  path: "/industries",
+  keywords: [
+    "industries we serve",
+    "industrial safety solutions India",
+    "manufacturing safety services",
+    "oil and gas safety audits",
+    "power plant safety services",
+    "infrastructure engineering solutions",
+  ],
+});
 
 export default function IndustriesPage() {
   return (
-    <SiteShell>
+    <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            title: "Industries We Serve | Koncept Infratech",
+            description,
+            path: "/industries",
+            type: "CollectionPage",
+          }),
+          itemListSchema({
+            name: "Industries Served by Koncept Infratech",
+            description,
+            path: "/industries",
+            items: INDUSTRIES.map((industry) => ({
+              name: industry.name,
+              description: industry.short,
+              path: `/industries/${industry.slug}`,
+            })),
+          }),
+        ]}
+      />
+      <SiteShell>
       <PageHero
         eyebrow="Industries We Serve"
         title="Safety & Infrastructure Solutions for Every Industry"
@@ -76,6 +114,7 @@ export default function IndustriesPage() {
         description="Tell us about your facility and compliance needs — we will tailor a scope for your operations."
         actionLabel="Talk to Our Team"
       />
-    </SiteShell>
+      </SiteShell>
+    </>
   );
 }

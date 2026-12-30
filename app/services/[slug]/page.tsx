@@ -2,9 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/SiteShell";
+import { JsonLd } from "@/components/JsonLd";
 import { DetailHero } from "@/components/DetailHero";
 import { ChevronRightIcon } from "@/components/icons";
 import { SERVICES, getService } from "@/lib/services";
+import {
+  breadcrumbSchema,
+  buildMetadata,
+  serviceSchema,
+  webPageSchema,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
@@ -18,12 +25,24 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = getService(slug);
   if (!service) {
-    return { title: "Service Not Found | Koncept Infratech" };
+    return {
+      title: { absolute: "Service Not Found | Koncept Infratech" },
+      robots: { index: false, follow: false },
+    };
   }
-  return {
-    title: `${service.label} | Services | Koncept Infratech`,
+  return buildMetadata({
+    title: service.label,
     description: `${service.intro} ${service.description}.`,
-  };
+    path: `/services/${service.slug}`,
+    image: service.image,
+    imageAlt: service.imageAlt,
+    keywords: [
+      service.label,
+      ...service.offerings.slice(0, 4).map((offering) => offering.title),
+      "Koncept Infratech",
+      "India",
+    ],
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -41,7 +60,23 @@ export default async function ServiceDetailPage({
   );
 
   return (
-    <SiteShell>
+    <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            title: `${service.label} | Koncept Infratech`,
+            description: service.intro,
+            path: `/services/${service.slug}`,
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: service.label, path: `/services/${service.slug}` },
+          ]),
+          serviceSchema(service),
+        ]}
+      />
+      <SiteShell>
       <DetailHero
         breadcrumb={[
           { label: "Home", href: "/" },
@@ -171,6 +206,7 @@ export default async function ServiceDetailPage({
           </div>
         </div>
       </section>
-    </SiteShell>
+      </SiteShell>
+    </>
   );
 }

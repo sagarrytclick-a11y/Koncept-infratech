@@ -2,20 +2,59 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteShell } from "@/components/SiteShell";
+import { JsonLd } from "@/components/JsonLd";
 import { CtaBanner } from "@/components/CtaBanner";
 import { PageHero } from "@/components/PageHero";
 import { ChevronRightIcon } from "@/components/icons";
 import { SERVICES } from "@/lib/services";
+import {
+  buildMetadata,
+  itemListSchema,
+  webPageSchema,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services | Safety, Electrical, Mechanical & Civil Works | Koncept Infratech",
-  description:
-    "Explore Koncept Infratech services — safety solutions, fire safety management, audits and inspection, electrical works, mechanical services, and civil works for industrial and infrastructure projects.",
-};
+const description =
+  "Explore Koncept Infratech services — safety solutions, fire safety management, audits and inspection, electrical works, mechanical services, and civil works for industrial and infrastructure projects.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Safety, Electrical, Mechanical & Civil Services",
+  description,
+  path: "/services",
+  keywords: [
+    "industrial safety services",
+    "fire safety management services",
+    "safety audit and inspection",
+    "electrical works contractor",
+    "mechanical services India",
+    "civil works contractor",
+    "Koncept Infratech services",
+  ],
+});
 
 export default function ServicesPage() {
   return (
-    <SiteShell>
+    <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            title: "Koncept Infratech Services",
+            description,
+            path: "/services",
+            type: "CollectionPage",
+          }),
+          itemListSchema({
+            name: "Koncept Infratech Services",
+            description,
+            path: "/services",
+            items: SERVICES.map((service) => ({
+              name: service.label,
+              description: service.description,
+              path: `/services/${service.slug}`,
+            })),
+          }),
+        ]}
+      />
+      <SiteShell>
       <PageHero
         eyebrow="Our Services"
         title="Integrated Engineering Services for Industry & Infrastructure"
@@ -61,6 +100,7 @@ export default function ServicesPage() {
         description="Share your facility, site, or compliance requirement and our team will recommend the right combination of services."
         actionLabel="Talk to Our Team"
       />
-    </SiteShell>
+      </SiteShell>
+    </>
   );
 }

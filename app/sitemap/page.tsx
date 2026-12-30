@@ -2,16 +2,26 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteShell } from "@/components/SiteShell";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { BLOG_POSTS } from "@/lib/blog-data";
 import { INDUSTRIES } from "@/lib/industries";
 import { SERVICES } from "@/lib/services";
+import { buildMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sitemap | Koncept Infratech",
-  description:
-    "Browse all pages, services, industries, and insights available on the Koncept Infratech website.",
-};
+const description =
+  "Browse all pages, services, industries, and insights available on the Koncept Infratech website.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Sitemap",
+  description,
+  path: "/sitemap",
+  keywords: [
+    "Koncept Infratech sitemap",
+    "website pages",
+    "services and industries directory",
+  ],
+});
 
 const COMPANY_LINKS = [
   { label: "Home", href: "/" },
@@ -89,7 +99,15 @@ function SitemapCard({
 
 export default function SitemapPage() {
   return (
-    <SiteShell>
+    <>
+      <JsonLd
+        data={webPageSchema({
+          title: "Sitemap | Koncept Infratech",
+          description,
+          path: "/sitemap",
+        })}
+      />
+      <SiteShell>
       <PageHero
         eyebrow="Sitemap"
         title="Everything on Koncept Infratech"
@@ -188,6 +206,7 @@ export default function SitemapPage() {
           </SitemapCard>
         </div>
       </section>
-    </SiteShell>
+      </SiteShell>
+    </>
   );
 }

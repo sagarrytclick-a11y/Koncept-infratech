@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { LegalPageLayout } from "@/components/LegalPageLayout";
+import { JsonLd } from "@/components/JsonLd";
+import { buildMetadata, webPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Koncept Infratech",
-  description:
-    "How Koncept Infratech collects, uses, and protects personal information submitted through our website.",
-};
+const description =
+  "How Koncept Infratech collects, uses, and protects personal information submitted through our website.";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Privacy Policy",
+  description,
+  path: "/privacy",
+});
 
 const SECTIONS = [
   {
@@ -32,12 +37,21 @@ const SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <LegalPageLayout
-      eyebrow="Legal"
-      title="Privacy Policy"
-      updatedAt="December 2026"
-      intro="This policy explains how Koncept Infratech Private Limited handles information shared through this website."
-      sections={SECTIONS}
-    />
+    <>
+      <JsonLd
+        data={webPageSchema({
+          title: "Privacy Policy | Koncept Infratech",
+          description,
+          path: "/privacy",
+        })}
+      />
+      <LegalPageLayout
+        eyebrow="Legal"
+        title="Privacy Policy"
+        updatedAt="December 2026"
+        intro="This policy explains how Koncept Infratech Private Limited handles information shared through this website."
+        sections={SECTIONS}
+      />
+    </>
   );
 }

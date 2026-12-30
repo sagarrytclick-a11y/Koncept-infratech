@@ -1,51 +1,97 @@
 import type { MetadataRoute } from "next";
+import { BLOG_POSTS } from "@/lib/blog-data";
 import { INDUSTRIES } from "@/lib/industries";
 import { SERVICES } from "@/lib/services";
-import { BLOG_POSTS } from "@/lib/blog-data";
-
-const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.konceptinfratech.com";
+import { publishedIsoDate, SITE_LAST_UPDATED, SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${SITE_URL}/about`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/services`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/industries`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/blog`,
+      lastModified: BLOG_POSTS[0]
+        ? publishedIsoDate(BLOG_POSTS[0].date)
+        : SITE_LAST_UPDATED,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/sitemap`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "monthly",
+      priority: 0.3,
+    },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+    {
+      url: `${SITE_URL}/terms`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+    {
+      url: `${SITE_URL}/disclaimer`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: "yearly",
+      priority: 0.2,
+    },
+  ];
 
-  const staticRoutes = [
-    "/",
-    "/about",
-    "/services",
-    "/industries",
-    "/blog",
-    "/contact",
-    "/sitemap",
-    "/privacy",
-    "/terms",
-    "/disclaimer",
-  ].map((path) => ({
-    url: `${BASE_URL}${path}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: path === "/" ? 1 : 0.7,
+  const serviceRoutes: MetadataRoute.Sitemap = SERVICES.map((service) => ({
+    url: `${SITE_URL}/services/${service.slug}`,
+    lastModified: SITE_LAST_UPDATED,
+    changeFrequency: "monthly",
+    priority: 0.8,
+    images: [service.image],
   }));
 
-  const serviceRoutes = SERVICES.map((service) => ({
-    url: `${BASE_URL}/services/${service.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
+  const industryRoutes: MetadataRoute.Sitemap = INDUSTRIES.map((industry) => ({
+    url: `${SITE_URL}/industries/${industry.slug}`,
+    lastModified: SITE_LAST_UPDATED,
+    changeFrequency: "monthly",
     priority: 0.7,
+    images: [industry.image],
   }));
 
-  const industryRoutes = INDUSTRIES.map((industry) => ({
-    url: `${BASE_URL}/industries/${industry.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  const blogRoutes = BLOG_POSTS.map((post) => ({
-    url: `${BASE_URL}/blog/${post.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
+  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+    url: `${SITE_URL}/blog/${post.slug}`,
+    lastModified: publishedIsoDate(post.date),
+    changeFrequency: "monthly",
+    priority: 0.7,
+    images: [post.imageSrc],
   }));
 
   return [

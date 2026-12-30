@@ -2,10 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteShell } from "@/components/SiteShell";
+import { JsonLd } from "@/components/JsonLd";
 import { DetailHero } from "@/components/DetailHero";
 import { ChevronRightIcon } from "@/components/icons";
 import { INDUSTRIES, getIndustry } from "@/lib/industries";
 import { SERVICE_OPTIONS } from "@/lib/services";
+import {
+  breadcrumbSchema,
+  buildMetadata,
+  industrySchema,
+  webPageSchema,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return INDUSTRIES.map((industry) => ({ slug: industry.slug }));
@@ -19,12 +26,25 @@ export async function generateMetadata({
   const { slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) {
-    return { title: "Industry Not Found | Koncept Infratech" };
+    return {
+      title: { absolute: "Industry Not Found | Koncept Infratech" },
+      robots: { index: false, follow: false },
+    };
   }
-  return {
-    title: `${industry.name} | Industries We Serve | Koncept Infratech`,
+  return buildMetadata({
+    title: `${industry.name} Industry Solutions`,
     description: `Koncept Infratech delivers safety, fire safety, electrical, mechanical and civil solutions for the ${industry.name.toLowerCase()} sector. ${industry.short}`,
-  };
+    path: `/industries/${industry.slug}`,
+    image: industry.image,
+    imageAlt: industry.imageAlt,
+    keywords: [
+      `${industry.name} safety services`,
+      `${industry.name} fire safety`,
+      `${industry.name} electrical mechanical civil works`,
+      ...industry.services,
+      "Koncept Infratech",
+    ],
+  });
 }
 
 const EXTRA_SERVICE_DESCRIPTIONS: Record<string, string> = {
@@ -47,7 +67,26 @@ export default async function IndustryDetailPage({
   );
 
   return (
-    <SiteShell>
+    <>
+      <JsonLd
+        data={[
+          webPageSchema({
+            title: `${industry.name} Industry Solutions | Koncept Infratech`,
+            description: industry.short,
+            path: `/industries/${industry.slug}`,
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Industries", path: "/industries" },
+            {
+              name: industry.name,
+              path: `/industries/${industry.slug}`,
+            },
+          ]),
+          industrySchema(industry),
+        ]}
+      />
+      <SiteShell>
       <DetailHero
         breadcrumb={[
           { label: "Home", href: "/" },
@@ -182,6 +221,7 @@ export default async function IndustryDetailPage({
           </div>
         </div>
       </section>
-    </SiteShell>
+      </SiteShell>
+    </>
   );
 }
