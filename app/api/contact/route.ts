@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (email && !isValidEmail(email)) {
+  if (!email || !isValidEmail(email)) {
     return NextResponse.json(
       { ok: false, error: "Please enter a valid email address." },
       { status: 400 }

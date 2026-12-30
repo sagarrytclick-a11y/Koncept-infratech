@@ -26,6 +26,7 @@ export function ConsultationModal({
   onChangeProjectType,
 }: ConsultationModalProps) {
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const { submitting, error, submitted, submit, reset } = useInquiryForm();
 
@@ -50,6 +51,7 @@ export function ConsultationModal({
     await submit({
       name,
       phone: `+91 ${phone}`,
+      email,
       projectType,
       source: "Get in Touch Modal",
     });
@@ -58,6 +60,7 @@ export function ConsultationModal({
   const handleResetAndClose = () => {
     reset();
     setName("");
+    setEmail("");
     setPhone("");
     onClose();
   };
@@ -144,6 +147,17 @@ export function ConsultationModal({
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Name"
                   aria-label="Name"
+                  className="h-12 w-full rounded-[12px] border border-[#DDD6CE] bg-white px-4 text-[16px] text-[#152849] placeholder:text-[#7E766E] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15 sm:text-[15px]"
+                />
+
+                <input
+                  id="inquiry-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email Address"
+                  aria-label="Email Address"
                   className="h-12 w-full rounded-[12px] border border-[#DDD6CE] bg-white px-4 text-[16px] text-[#152849] placeholder:text-[#7E766E] focus:border-brand-orange focus:outline-none focus:ring-2 focus:ring-brand-orange/15 sm:text-[15px]"
                 />
 

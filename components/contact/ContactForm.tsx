@@ -89,9 +89,10 @@ export function ContactForm() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <input
           type="email"
+          required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Email Address"
+          placeholder="Email Address *"
           className={FIELD_CLASS}
         />
         <select
