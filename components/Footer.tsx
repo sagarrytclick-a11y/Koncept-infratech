@@ -127,23 +127,6 @@ export function Footer({ onOpenInquiry }: FooterProps) {
               </a>
             </div>
 
-            {/* Registered Office Map */}
-            <div className="mt-5 overflow-hidden rounded-xl border border-white/10 bg-white/5">
-              <iframe
-                title="Koncept Infratech registered office location map"
-                src="https://www.google.com/maps?q=Pandey%20Niwas%2C%20Near%20Bablu%20Petroleum%2C%20Banjari%2C%20Gopalganj%2C%20Bihar%20841428&output=embed"
-                width="100%"
-                height="170"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="block h-[170px] w-full border-0"
-              />
-            </div>
-            <p className="mt-2 text-[12px] leading-[1.5] text-white/50">
-              Registered Office: Pandey Niwas, Near Bablu Petroleum, Banjari,
-              Gopalganj, Bihar – 841428
-            </p>
-
           </div>
 
           {/* Link Columns */}
