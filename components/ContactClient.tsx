@@ -120,7 +120,7 @@ export function ContactClient() {
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-[#E5D7C9] bg-white p-3 shadow-[0_14px_38px_rgba(21,40,73,0.08)]">
               <div className="relative h-full w-full overflow-hidden rounded-[14px]">
                 <Image
-                  src="/hero-poster.jpg"
+                  src="https://i.pinimg.com/736x/f1/54/2b/f1542b651427c02bbf031658a2c3cc46.jpg"
                   alt="Infrastructure and industrial project site"
                   fill
                   sizes="(max-width: 1024px) 100vw, 460px"
