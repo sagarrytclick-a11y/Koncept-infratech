@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const HERO_BADGES = [
   {
     lines: ["Safety Consulting", "Audits & Training"],
@@ -97,15 +99,17 @@ export function HeroSection() {
           ))}
         </div>
 
-        {/* Center Brand Circle */}
-        <div className="absolute inset-[27%] flex flex-col items-center justify-center rounded-full border border-white/25 bg-[radial-gradient(circle_at_30%_25%,#2f66b3_0%,#17375f_48%,#0b1f3a_100%)] shadow-[0_18px_50px_rgba(0,0,0,0.45),inset_0_2px_18px_rgba(255,255,255,0.18)] backdrop-blur-sm">
-          <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] sm:text-[17px] lg:text-[22px] xl:text-[28px]">
-            Koncept
-          </span>
-          <span className="mt-0.5 text-[4.5px] font-semibold uppercase tracking-[0.2em] text-white/75 sm:mt-1 sm:text-[6.5px] sm:tracking-[0.24em] lg:text-[8px] xl:text-[9.5px]">
-            Infra Solutions
-          </span>
-          <span className="mt-1 h-[2px] w-4 rounded-full bg-gradient-to-r from-brand-gold to-brand-orange sm:mt-1.5 sm:w-6 lg:mt-2 lg:w-8 xl:w-11" />
+        {/* Center Brand Logo */}
+        <div className="absolute inset-[27%] flex items-center justify-center rounded-full border border-white/25 bg-[radial-gradient(circle_at_30%_25%,#3d7bd4_0%,#1f4f8f_48%,#0f2b4f_100%)] shadow-[0_18px_50px_rgba(0,0,0,0.45),inset_0_2px_18px_rgba(255,255,255,0.18)] backdrop-blur-sm">
+          <div className="flex h-[78%] w-[78%] items-center justify-center rounded-full bg-white p-1 shadow-[0_6px_18px_rgba(0,0,0,0.25)] sm:p-1.5">
+            <Image
+              src="/logo-icon.png"
+              alt=""
+              width={782}
+              height={782}
+              className="h-full w-full object-contain"
+            />
+          </div>
         </div>
       </div>
 
