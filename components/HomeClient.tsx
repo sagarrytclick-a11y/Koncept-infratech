@@ -3,6 +3,7 @@
 import { SiteShell } from "@/components/SiteShell";
 import { HeroSection } from "@/components/HeroSection";
 import { StatsBar } from "@/components/StatsBar";
+import { ClientsSection } from "@/components/ClientsSection";
 import { WhatWeBuildSection } from "@/components/WhatWeBuildSection";
 import { IndustriesSection } from "@/components/IndustriesSection";
 import { VisualShowcase } from "@/components/VisualShowcase";
@@ -22,6 +23,7 @@ export function HomeClient() {
         <>
           <HeroSection />
           <StatsBar />
+          <ClientsSection />
           <WhatWeBuildSection onOpenInquiry={onOpenInquiry} />
           <IndustriesSection />
           <VisualShowcase />
